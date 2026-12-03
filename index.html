@@ -181,7 +181,8 @@ ul,ol{list-style:none}
 .section{padding:clamp(80px,11vw,160px) 0}
 /* Prestations : titre sur une ligne + 5 cards alignées */
 .services__wrap{display:flex;flex-direction:column;gap:clamp(36px,4.5vw,64px)}
-.services__title{white-space:nowrap;font-size:clamp(26px,5vw,72px)}
+.services__title{white-space:nowrap;font-size:clamp(38px,4.4vw,68px);line-height:.95}
+@media (max-width:639px){.services__title{white-space:normal}}
 .svc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:0 0 clamp(16px,1.4vw,20px);overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
 .svc-card:hover{border-color:var(--ink)}
