@@ -532,7 +532,7 @@ ul,ol{list-style:none}
       </div>
       <div>
         <h4 class="t-h4" data-i18n="ft.shop">Boutique</h4>
-        <address><span data-shop="address"></span><br><a data-shop="phone" data-shop-href="tel"></a><br><a data-shop="email" data-shop-href="mailto"></a></address>
+        <address><a data-shop="address" data-shop-href="maps" target="_blank" rel="noopener"></a><br><a data-shop="phone" data-shop-href="tel"></a><br><a data-shop="email" data-shop-href="mailto"></a></address>
       </div>
       <div>
         <h4 class="t-h4" data-i18n="bk.hours">Horaires</h4>
@@ -566,7 +566,7 @@ const SHOP = {
   name: 'Anya',
   address: '12 Avenue Cheikh Anta Diop, Dakar, Sénégal', // ← adresse réelle (carte + itinéraire suivent)
   phone: '+221 33 000 00 00',
-  email: 'bonjour@anya-optique.sn',
+  email: 'bonjour@seeanya.africa',
 };
 const DAYS_AHEAD = 60;   // fenêtre de réservation
 const STEP = 30;         // pas entre deux créneaux (min)
@@ -710,7 +710,10 @@ const state = { offset: 0, date: today0(), time: null, service: SERVICES[0].id, 
 $$('[data-shop]').forEach(el => { el.textContent = SHOP[el.dataset.shop]; });
 $$('[data-shop-href]').forEach(el => {
   const v = SHOP[el.dataset.shop];
-  el.href = el.dataset.shopHref === 'tel' ? 'tel:' + v.replace(/\s/g,'') : 'mailto:' + v;
+  const kind = el.dataset.shopHref;
+  el.href = kind === 'tel' ? 'tel:' + v.replace(/\s/g,'')
+          : kind === 'maps' ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v)
+          : 'mailto:' + v;
 });
 const q = encodeURIComponent(SHOP.address);
 $('#map').src = `https://www.google.com/maps?q=${q}&z=16&output=embed`;
