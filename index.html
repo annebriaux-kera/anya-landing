@@ -168,8 +168,11 @@ ul,ol{list-style:none}
 .services__wrap{display:flex;flex-direction:column;gap:clamp(36px,4.5vw,64px)}
 .services__title{white-space:nowrap;font-size:clamp(26px,5vw,72px)}
 .svc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(320px,26vw,400px);padding:clamp(20px,1.8vw,28px);border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
+.svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(12px,1vw,14px) clamp(12px,1vw,14px) clamp(20px,1.8vw,26px);border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
 .svc-card:hover{border-color:var(--ink)}
+.svc-card__top{display:flex;flex-direction:column;gap:18px}
+.svc-card__img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--paper-2)}
+.svc-card__top .svc-card__title,.svc-card__bottom{padding-inline:clamp(8px,.8vw,14px)}
 .svc-card__title{font-size:clamp(17px,1.45vw,22px);line-height:1.12;text-wrap:balance}
 .svc-card__bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .svc-card__bottom p{color:var(--ink-2);font-size:15px;line-height:1.55}
@@ -179,11 +182,10 @@ ul,ol{list-style:none}
   /* écrans moyens, tablette & mobile : les 5 cards restent sur une ligne, en défilement horizontal */
   .svc-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none}
   .svc-cards::-webkit-scrollbar{display:none}
-  .svc-card{scroll-snap-align:start;min-height:340px}
+  .svc-card{scroll-snap-align:start}
 }
 @media (max-width:639px){
   .svc-cards{grid-auto-columns:78%}
-  .svc-card{min-height:320px}
 }
 
 /* ==========================================================
@@ -543,11 +545,11 @@ const SERVICES = [
 ];
 /* Liste éditoriale des prestations (section 02) → prestation réservée au clic */
 const SERVICES_LIST = [
-  { key: 'repair', book: 'reparation' },
-  { key: 'adjust', book: 'reparation' },
-  { key: 'eye',    book: 'examen' },
-  { key: 'lens',   book: 'lentilles' },
-  { key: 'frames', book: 'conseil' },
+  { key: 'repair', book: 'reparation', img: 'images/svc-reparation.webp',   pos: '32% 50%' },
+  { key: 'adjust', book: 'reparation', img: 'images/svc-reajustement.webp', pos: '46% 50%' },
+  { key: 'eye',    book: 'examen',     img: 'images/svc-examen.webp',       pos: '28% 50%' },
+  { key: 'lens',   book: 'lentilles',  img: 'images/svc-lentilles.webp',    pos: '42% 60%' },
+  { key: 'frames', book: 'conseil',    img: 'images/svc-montures.webp',     pos: '50% 50%' },
 ];
 
 /* ==========================================================
@@ -687,7 +689,10 @@ function renderHours() { $$('[data-hours]').forEach(el => { el.innerHTML = hours
 function renderServicesList() {
   $('#services-list').innerHTML = SERVICES_LIST.map(s => `
     <li class="svc-card">
-      <h3 class="t-h3 svc-card__title">${esc(t('s.'+s.key))}</h3>
+      <div class="svc-card__top">
+        <img class="svc-card__img" src="${s.img}" alt="" loading="lazy" style="object-position:${s.pos}">
+        <h3 class="t-h3 svc-card__title">${esc(t('s.'+s.key))}</h3>
+      </div>
       <div class="svc-card__bottom">
         <p>${esc(t('s.'+s.key+'.d'))}</p>
         <button type="button" class="btn btn--line svc-card__btn" data-book="${s.book}">${esc(t('svc.book'))}<span class="arrow">→</span></button>
