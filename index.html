@@ -171,7 +171,7 @@ ul,ol{list-style:none}
 .svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(12px,1vw,14px) clamp(12px,1vw,14px) clamp(20px,1.8vw,26px);border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
 .svc-card:hover{border-color:var(--ink)}
 .svc-card__top{display:flex;flex-direction:column;gap:18px}
-.svc-card__img{display:block;width:100%;max-width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;background:var(--paper-2)}
+.svc-card__img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2000/864;object-fit:cover;border-radius:4px;background:var(--paper-2)}
 .svc-card__top .svc-card__title,.svc-card__bottom{padding-inline:clamp(8px,.8vw,14px)}
 .svc-card__title{font-size:clamp(17px,1.45vw,22px);line-height:1.12;text-wrap:balance}
 .svc-card__bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
@@ -548,11 +548,11 @@ const SERVICES = [
 ];
 /* Liste éditoriale des prestations (section 02) → prestation réservée au clic */
 const SERVICES_LIST = [
-  { key: 'repair', book: 'reparation', img: 'images/svc-reparation.webp',   pos: '32% 50%' },
-  { key: 'adjust', book: 'reparation', img: 'images/svc-reajustement.webp', pos: '46% 50%' },
-  { key: 'eye',    book: 'examen',     img: 'images/svc-examen.webp',       pos: '28% 50%' },
-  { key: 'lens',   book: 'lentilles',  img: 'images/svc-lentilles.webp',    pos: '42% 60%' },
-  { key: 'frames', book: 'conseil',    img: 'images/svc-montures.webp',     pos: '50% 50%' },
+  { key: 'repair', book: 'reparation', img: 'images/svc-reparation.webp' },
+  { key: 'adjust', book: 'reparation', img: 'images/svc-reajustement.webp' },
+  { key: 'eye',    book: 'examen',     img: 'images/svc-examen.webp' },
+  { key: 'lens',   book: 'lentilles',  img: 'images/svc-lentilles.webp' },
+  { key: 'frames', book: 'conseil',    img: 'images/svc-montures.webp' },
 ];
 
 /* ==========================================================
@@ -570,7 +570,7 @@ const I18N = {
     's.adjust':'Réajustement','s.adjust.d':'Vos lunettes glissent ou serrent ? Un ajustement précis pour un confort parfait, offert à nos clients.',
     's.eye':'Examen de vue','s.eye.d':"Contrôle complet de l'acuité visuelle par nos opticiens, pour des verres parfaitement adaptés.",
     's.lens':'Lentilles de contact','s.lens.d':'Adaptation, essai et suivi : journalières, mensuelles, toriques ou progressives.',
-    's.frames':'Montures vue et solaire pour femme, homme & enfant','s.frames.d':'Une sélection soigneusement choisie, alliant élégance et originalité, des montures les plus intemporelles aux plus audacieuses : lunettes de vue, solaires et solaires à la vue, pour toute la famille.',
+    's.frames':'Montures vue et solaire pour femme, homme & enfant','s.frames.d':'Une sélection alliant élégance et originalité, des montures les plus intemporelles aux plus audacieuses pour toute la famille.',
     'bk.heading':'Prendre RDV en boutique','bk.recap':'Votre rendez-vous','bk.name':'Nom & prénom','bk.address':'Adresse','bk.hours':'Horaires','bk.h1':'Lun – Sam','bk.h2':'Dimanche',
     'bk.service':'Que souhaitez-vous réserver ?',
     'bk.date':'Sélectionnez une date','bk.time':'Sélectionnez une heure','bk.prev':'Semaine précédente','bk.next':'Semaine suivante',
@@ -601,7 +601,7 @@ const I18N = {
     's.adjust':'Adjustments','s.adjust.d':'Glasses slipping or pinching? A precise fitting for perfect comfort, free for our clients.',
     's.eye':'Eye test','s.eye.d':'A full visual acuity check by our opticians, for perfectly fitted lenses.',
     's.lens':'Contact lenses','s.lens.d':'Fitting, trial and follow-up: daily, monthly, toric or multifocal.',
-    's.frames':"Optical and sun frames for women, men & kids",'s.frames.d':'A carefully chosen selection combining elegance and originality, from the most timeless frames to the boldest: optical frames, sunglasses and prescription sunglasses for the whole family.',
+    's.frames':"Optical and sun frames for women, men & kids",'s.frames.d':'A selection combining elegance and originality, from the most timeless frames to the boldest, for the whole family.',
     'bk.heading':'Book an in-store appointment','bk.recap':'Your appointment','bk.name':'Full name','bk.address':'Address','bk.hours':'Opening hours','bk.h1':'Mon – Sat','bk.h2':'Sunday',
     'bk.service':'What would you like to book?',
     'bk.date':'Select a date','bk.time':'Select a time','bk.prev':'Previous week','bk.next':'Next week',
@@ -693,7 +693,7 @@ function renderServicesList() {
   $('#services-list').innerHTML = SERVICES_LIST.map(s => `
     <li class="svc-card">
       <div class="svc-card__top">
-        <img class="svc-card__img" src="${s.img}" alt="" loading="lazy" style="object-position:${s.pos}">
+        <img class="svc-card__img" src="${s.img}" alt="" loading="lazy">
         <h3 class="t-h3 svc-card__title">${esc(t('s.'+s.key))}</h3>
       </div>
       <div class="svc-card__bottom">
