@@ -342,6 +342,13 @@ ul,ol{list-style:none}
 @media (max-width:1023px){.footer__top{grid-template-columns:1fr 1fr}.footer__brand{grid-column:1/-1}}
 @media (max-width:639px){.footer__top{grid-template-columns:1fr}.footer__bottom{flex-direction:column;align-items:flex-start}}
 
+/* CTA fixe tablette & mobile */
+.sticky-cta{display:none;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:58;white-space:nowrap;box-shadow:0 10px 30px rgba(81,10,55,.28);transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.sticky-cta.is-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+@media (max-width:1023px){.sticky-cta{display:inline-flex}}
+@media (max-width:374px){.sticky-cta{padding:0 20px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
 /* Toast (traductions en cours) */
 .toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--white);padding:12px 20px;border-radius:99px;font-size:14px;transition:opacity .3s,transform .3s;max-width:calc(100% - 2*var(--gutter));text-align:center}
 .toast.is-on{opacity:1;transform:translate(-50%,0)}
@@ -547,6 +554,9 @@ ul,ol{list-style:none}
   </div>
 </footer>
 
+<!-- CTA fixe (tablette & mobile) : apparaît au scroll, masqué sur la section rendez-vous -->
+<a href="#rendez-vous" class="btn btn--dark sticky-cta" id="sticky-cta" aria-hidden="true" tabindex="-1"><span data-i18n="cta.sticky">Prendre un RDV en boutique</span><span class="arrow">→</span></a>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -589,7 +599,7 @@ const SERVICES_LIST = [
    ========================================================== */
 const I18N = {
   fr: {
-    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.manifesto':'Manifeste','nav.cta':'Prendre RDV',
+    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.manifesto':'Manifeste','nav.cta':'Prendre RDV','cta.sticky':'Prendre un RDV en boutique',
     'hero.title':'Voir juste.','hero.title2':'Voir loin.',
     'hero.lead':"Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.",
     'hero.cta1':'Prendre rendez-vous','hero.cta2':'Nos prestations',
@@ -620,7 +630,7 @@ const I18N = {
     months_long:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
   },
   en: {
-    'nav.services':'Services','nav.booking':'Appointments','nav.manifesto':'Manifesto','nav.cta':'Book',
+    'nav.services':'Services','nav.booking':'Appointments','nav.manifesto':'Manifesto','nav.cta':'Book','cta.sticky':'Book an in-store appointment',
     'hero.title':'See clearly.','hero.title2':'See far.',
     'hero.lead':'An optical boutique that takes its time: eye tests, tailored advice and carefully chosen frames.',
     'hero.cta1':'Book an appointment','hero.cta2':'Our services',
@@ -950,10 +960,20 @@ document.addEventListener('click', e => {
    HEADER / MENU / REVEAL
    ========================================================== */
 const header = $('#header'), hero = $('#top');
+const stickyCta = $('#sticky-cta'), booking = $('#rendez-vous');
 function onScroll() {
-  const solid = window.scrollY > hero.offsetHeight - 90 || document.body.classList.contains('menu-open');
+  const menuOpen = document.body.classList.contains('menu-open');
+  const solid = window.scrollY > hero.offsetHeight - 90 || menuOpen;
   header.classList.toggle('is-solid', solid);
+  /* CTA fixe : après le hero, masqué quand la section rendez-vous est à l'écran */
+  const b = booking.getBoundingClientRect();
+  const onBooking = b.top < window.innerHeight * 0.85 && b.bottom > window.innerHeight * 0.15;
+  const show = window.scrollY > hero.offsetHeight * 0.6 && !onBooking && !menuOpen;
+  stickyCta.classList.toggle('is-on', show);
+  stickyCta.setAttribute('aria-hidden', !show);
+  stickyCta.tabIndex = show ? 0 : -1;
 }
+window.addEventListener('resize', onScroll, { passive:true });
 window.addEventListener('scroll', onScroll, { passive:true });
 $('#burger').addEventListener('click', () => {
   const open = document.body.classList.toggle('menu-open');
