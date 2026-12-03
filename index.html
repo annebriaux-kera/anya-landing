@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anya — Opticien</title>
-<meta name="description" content="Anya — Voir juste. Voir loin. Boutique d'optique : montures, solaires, lentilles, examen de vue et réparations. Prenez rendez-vous en ligne.">
+<meta name="description" content="Anya — Voir clair. Voir loin. Voir Anya. Boutique d'optique : montures, solaires, lentilles, examen de vue et réparations. Prenez rendez-vous en ligne.">
 <!-- Maquette : retirer cette ligne au lancement pour que Google indexe le site -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -168,15 +168,15 @@ ul,ol{list-style:none}
 .services__wrap{display:flex;flex-direction:column;gap:clamp(36px,4.5vw,64px)}
 .services__title{white-space:nowrap;font-size:clamp(26px,5vw,72px)}
 .svc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(12px,1vw,14px) clamp(12px,1vw,14px) clamp(20px,1.8vw,26px);border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
+.svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:0 0 clamp(16px,1.4vw,20px);overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
 .svc-card:hover{border-color:var(--ink)}
-.svc-card__top{display:flex;flex-direction:column;gap:18px}
-.svc-card__img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2000/864;object-fit:cover;border-radius:4px;background:var(--paper-2)}
-.svc-card__top .svc-card__title,.svc-card__bottom{padding-inline:clamp(8px,.8vw,14px)}
+.svc-card__top{display:flex;flex-direction:column;gap:14px}
+.svc-card__img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:2000/864;object-fit:cover;border-radius:0;background:var(--paper-2)}
+.svc-card__top .svc-card__title,.svc-card__bottom{padding-inline:clamp(14px,1.3vw,20px)}
 .svc-card__title{font-size:clamp(17px,1.45vw,22px);line-height:1.12;text-wrap:balance}
-.svc-card__bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
-.svc-card__bottom p{color:var(--ink-2);font-size:15px;line-height:1.55}
-.svc-card__btn{height:40px;padding:0 18px;font-size:11px;gap:10px}
+.svc-card__bottom{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.svc-card__bottom p{color:var(--ink-2);font-size:14px;line-height:1.5}
+.svc-card__btn{height:36px;padding:0 16px;font-size:11px;gap:10px}
 
 @media (max-width:1199px){
   /* écrans moyens, tablette & mobile : les 5 cards restent sur une ligne, en défilement horizontal */
@@ -299,16 +299,6 @@ ul,ol{list-style:none}
 }
 
 /* ==========================================================
-   04 — MANIFESTE
-   ========================================================== */
-.manifesto{background:var(--burgundy);color:#F4B9C2;text-align:center}
-.manifesto__img{display:block;width:100%;max-width:1080px;aspect-ratio:1420/838;object-fit:cover;margin:0 auto clamp(48px,6vw,88px);border-radius:var(--radius)}
-.manifesto__text{max-width:1080px;margin:0 auto;font-family:var(--f-title);text-transform:uppercase;font-weight:400;font-size:clamp(15px,1.99vw,29px);line-height:1.18;letter-spacing:-.01em}
-.manifesto__text span{display:block}
-.manifesto__text span + span{margin-top:.5em}
-.manifesto__text em{font-style:normal;color:var(--white)}
-
-/* ==========================================================
    05 — FOOTER
    ========================================================== */
 .footer{background:linear-gradient(180deg,var(--burgundy) 0%,var(--plum) 100%);color:#FBEDEE;padding:clamp(64px,8vw,112px) 0 32px}
@@ -388,8 +378,9 @@ ul,ol{list-style:none}
   <div class="container hero__content">
     <div class="hero__text">
       <h1 class="t-display hero__title">
-        <span data-i18n="hero.title">Voir juste.</span>
+        <span data-i18n="hero.title">Voir clair.</span>
         <span data-i18n="hero.title2">Voir loin.</span>
+        <span data-i18n="hero.title3">Voir Anya.</span>
       </h1>
       <p class="hero__lead" data-i18n="hero.lead">Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.</p>
       <div class="hero__ctas">
@@ -475,15 +466,6 @@ ul,ol{list-style:none}
   </div>
 </section>
 
-<!-- ============ 04 — MANIFESTE ============ -->
-<section class="section manifesto" id="manifeste">
-  <div class="container">
-    <!-- 🔁 IMAGE MANIFESTE : images/boutique-salon.webp -->
-    <img class="manifesto__img" src="images/boutique-salon.webp" alt="La boutique Anya : présentoirs de lunettes, comptoir, salon avec fauteuils orange" loading="lazy">
-    <blockquote class="manifesto__text reveal" data-i18n-html="mf.text"></blockquote>
-  </div>
-</section>
-
 </main>
 
 <!-- ============ 05 — FOOTER ============ -->
@@ -492,7 +474,7 @@ ul,ol{list-style:none}
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#top" class="logo" aria-label="Anya"><svg viewBox="0 0 741 215" aria-hidden="true"><use href="#logo-wordmark"/></svg></a>
-        <p data-i18n="ft.tagline">Voir juste. Voir loin. Opticien indépendant à Dakar</p>
+        <p data-i18n="ft.tagline">Voir clair. Voir loin. Voir Anya</p>
       </div>
       <div>
         <h4 class="t-h4" data-i18n="ft.shop">Boutique</h4>
@@ -560,8 +542,8 @@ const SERVICES_LIST = [
    ========================================================== */
 const I18N = {
   fr: {
-    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.manifesto':'Manifeste','nav.cta':'Prendre RDV','nav.lang':'Choisir la langue','cta.sticky':'Prendre un RDV en boutique',
-    'hero.title':'Voir juste.','hero.title2':'Voir loin.',
+    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.cta':'Prendre RDV','nav.lang':'Choisir la langue','cta.sticky':'Prendre un RDV en boutique',
+    'hero.title':'Voir clair.','hero.title2':'Voir loin.','hero.title3':'Voir Anya.',
     'hero.lead':"Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.",
     'hero.cta1':'Prendre rendez-vous','hero.cta2':'Nos prestations',
     'svc.title':'Tout pour vos yeux',
@@ -570,7 +552,7 @@ const I18N = {
     's.adjust':'Réajustement','s.adjust.d':'Vos lunettes glissent ou serrent ? Un ajustement précis pour un confort parfait, offert à nos clients.',
     's.eye':'Examen de vue','s.eye.d':"Contrôle complet de l'acuité visuelle par nos opticiens, pour des verres parfaitement adaptés.",
     's.lens':'Lentilles de contact','s.lens.d':'Adaptation, essai et suivi : journalières, mensuelles, toriques ou progressives.',
-    's.frames':'Montures vue et solaire pour femme, homme & enfant','s.frames.d':'Une sélection alliant élégance et originalité, des montures les plus intemporelles aux plus audacieuses pour toute la famille.',
+    's.frames':'Montures vue et solaire pour femme, homme & enfant','s.frames.d':'Une sélection de montures les plus intemporelles aux plus audacieuses pour toute la famille.',
     'bk.heading':'Prendre RDV en boutique','bk.recap':'Votre rendez-vous','bk.name':'Nom & prénom','bk.address':'Adresse','bk.hours':'Horaires','bk.h1':'Lun – Sam','bk.h2':'Dimanche',
     'bk.service':'Que souhaitez-vous réserver ?',
     'bk.date':'Sélectionnez une date','bk.time':'Sélectionnez une heure','bk.prev':'Semaine précédente','bk.next':'Semaine suivante',
@@ -582,8 +564,7 @@ const I18N = {
     'sum.conseil':'Être conseillé dans le choix de ma nouvelle paire','sum.examen':'Réaliser un examen de vue','sum.lentilles':'Adapter mes lentilles de contact','sum.reparation':'Faire réparer ou réajuster mes lunettes','sum.retrait':'Récupérer ma commande',
     'err.slot':'Choisissez un créneau horaire.','err.required':'Merci de remplir les champs indiqués.','err.email':"L'adresse e-mail semble incorrecte.",'err.phone':'Le numéro de téléphone semble incorrect.',
     'cf.title':'RDV confirmé','cf.at':'à','cf.mail':'Mail de confirmation envoyé à {email}.','cf.sms':'Confirmation par SMS de la réservation au {phone}, puis un rappel par SMS la veille du rendez-vous.','cf.again':'Prendre un autre rendez-vous','cf.edit':'Modifier ma réservation','cf.modified':'RDV modifié','bk.recapEdit':'Modification de votre rendez-vous','bk.update':'Enregistrer la modification',
-    'mf.text':"<span>Tout grand voyage commence par une vision claire.</span><span>Chez Anya, on prend le temps de bien voir : votre vue, votre style, vos envies.</span><span>Parce qu'avoir une vision change la façon de vivre sa vie.</span><span><em>Voir clair. Voir plus loin. Voir plus grand.</em></span><span>Votre voyage commence ici.</span>",
-    'ft.tagline':'Voir juste. Voir loin. Opticien indépendant à Dakar','ft.shop':'Boutique','ft.follow':'Suivre','ft.rights':'Tous droits réservés','ft.legal':'Mentions légales','ft.privacy':'Confidentialité',
+    'ft.tagline':'Voir clair. Voir loin. Voir Anya','ft.shop':'Boutique','ft.follow':'Suivre','ft.rights':'Tous droits réservés','ft.legal':'Mentions légales','ft.privacy':'Confidentialité',
     'toast.en':'English version — work in progress','toast.wo':'Wolof : traduction en cours — contenu affiché en français',
     days_short:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
     days_long:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],
@@ -591,8 +572,8 @@ const I18N = {
     months_long:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
   },
   en: {
-    'nav.services':'Services','nav.booking':'Appointments','nav.manifesto':'Manifesto','nav.cta':'Book','nav.lang':'Choose language','cta.sticky':'Book an in-store appointment',
-    'hero.title':'See clearly.','hero.title2':'See far.',
+    'nav.services':'Services','nav.booking':'Appointments','nav.cta':'Book','nav.lang':'Choose language','cta.sticky':'Book an in-store appointment',
+    'hero.title':'See clearly.','hero.title2':'See far.','hero.title3':'See Anya.',
     'hero.lead':'An optical boutique that takes its time: eye tests, tailored advice and carefully chosen frames.',
     'hero.cta1':'Book an appointment','hero.cta2':'Our services',
     'svc.title':'Everything for your eyes',
@@ -601,7 +582,7 @@ const I18N = {
     's.adjust':'Adjustments','s.adjust.d':'Glasses slipping or pinching? A precise fitting for perfect comfort, free for our clients.',
     's.eye':'Eye test','s.eye.d':'A full visual acuity check by our opticians, for perfectly fitted lenses.',
     's.lens':'Contact lenses','s.lens.d':'Fitting, trial and follow-up: daily, monthly, toric or multifocal.',
-    's.frames':"Optical and sun frames for women, men & kids",'s.frames.d':'A selection combining elegance and originality, from the most timeless frames to the boldest, for the whole family.',
+    's.frames':"Optical and sun frames for women, men & kids",'s.frames.d':'A selection of frames, from the most timeless to the boldest, for the whole family.',
     'bk.heading':'Book an in-store appointment','bk.recap':'Your appointment','bk.name':'Full name','bk.address':'Address','bk.hours':'Opening hours','bk.h1':'Mon – Sat','bk.h2':'Sunday',
     'bk.service':'What would you like to book?',
     'bk.date':'Select a date','bk.time':'Select a time','bk.prev':'Previous week','bk.next':'Next week',
@@ -613,8 +594,7 @@ const I18N = {
     'sum.conseil':'Get advice choosing my new pair','sum.examen':'Have an eye test','sum.lentilles':'Get fitted for contact lenses','sum.reparation':'Have my glasses repaired or adjusted','sum.retrait':'Pick up my order',
     'err.slot':'Please choose a time slot.','err.required':'Please fill in the highlighted fields.','err.email':'The email address looks incorrect.','err.phone':'The phone number looks incorrect.',
     'cf.title':'Appointment confirmed','cf.at':'at','cf.mail':'Confirmation email sent to {email}.','cf.sms':'SMS confirmation of your booking sent to {phone}, followed by an SMS reminder the day before your appointment.','cf.again':'Book another appointment','cf.edit':'Change my booking','cf.modified':'Appointment updated','bk.recapEdit':'Changing your appointment','bk.update':'Save changes',
-    'mf.text':"<span>Every great journey begins with a clear vision.</span><span>At Anya, we take the time to see well: your eyesight, your style, your desires.</span><span>Because having a vision changes the way you live your life.</span><span><em>See clearly. See further. See bigger.</em></span><span>Your journey starts here.</span>",
-    'ft.tagline':'See clearly. See far. Independent optician in Dakar','ft.shop':'Boutique','ft.follow':'Follow','ft.rights':'All rights reserved','ft.legal':'Legal notice','ft.privacy':'Privacy',
+    'ft.tagline':'See clearly. See far. See Anya','ft.shop':'Boutique','ft.follow':'Follow','ft.rights':'All rights reserved','ft.legal':'Legal notice','ft.privacy':'Privacy',
     days_short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
     days_long:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
     months_short:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
