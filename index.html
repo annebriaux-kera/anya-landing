@@ -158,6 +158,18 @@ ul,ol{list-style:none}
 .hero__title span{display:block}
 .hero__lead{max-width:420px;font-size:18px;font-weight:400;color:rgba(255,255,255,.88)}
 .hero__ctas{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px}
+.hero__side{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+/* Desktop : titre à gauche, texte courant + CTA à droite (alignés en bas) */
+@media (min-width:1024px){
+  .hero__text{max-width:none;width:100%;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:clamp(24px,3vw,48px)}
+  .hero__side{flex:0 0 auto;max-width:480px;gap:22px;padding-bottom:.4em}
+  .hero__ctas .btn{white-space:nowrap}
+}
+@media (min-width:1280px){
+  .hero__side{max-width:none}
+  .hero__side .hero__lead{max-width:440px}
+  .hero__ctas{flex-wrap:nowrap}
+}
 @media (max-width:639px){
   .hero__lead{font-size:16px}
   .hero__ctas .btn{height:50px;padding:0 22px}
@@ -379,10 +391,12 @@ ul,ol{list-style:none}
         <span data-i18n="hero.title2">Voir loin.</span>
         <span data-i18n="hero.title3">Voir Anya.</span>
       </h1>
+      <div class="hero__side">
       <p class="hero__lead" data-i18n="hero.lead">Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.</p>
       <div class="hero__ctas">
         <a href="#rendez-vous" class="btn btn--light"><span data-i18n="hero.cta1">Prendre rendez-vous</span><span class="arrow">→</span></a>
         <a href="#prestations" class="btn btn--line-light" data-i18n="hero.cta2">Nos prestations</a>
+      </div>
       </div>
     </div>
   </div>
