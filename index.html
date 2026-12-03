@@ -27,7 +27,7 @@
   --plum:#510A37;
   --burgundy:#771731;
   --red:#D73740;
-  --terracotta:#7A2E17;   /* terracotta foncé (fin du dégradé du footer) */
+  --burgundy-deep:#4A0D1E; /* bordeaux Anya plus foncé (fin du dégradé du footer) */
   --grad:linear-gradient(160deg,#510A37 0%,#771731 55%,#D73740 100%);
 
   --paper:#FAF5F3;
@@ -156,7 +156,7 @@ ul,ol{list-style:none}
 .hero__text{text-shadow:0 2px 28px rgba(0,0,0,.28);max-width:760px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
 .hero__title{font-size:clamp(36px,6.3vw,102px)}
 .hero__title span{display:block}
-.hero__lead{max-width:420px;font-size:18px;font-weight:400;color:rgba(255,255,255,.88)}
+.hero__lead{max-width:460px;font-size:23px;line-height:1.45;font-weight:400;color:rgba(255,255,255,.88)}
 .hero__ctas{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px}
 .hero__side{display:flex;flex-direction:column;align-items:flex-start;gap:26px}
 /* Desktop : titre à gauche, texte courant + CTA à droite (alignés en bas) */
@@ -167,11 +167,11 @@ ul,ol{list-style:none}
 }
 @media (min-width:1280px){
   .hero__side{max-width:none}
-  .hero__side .hero__lead{max-width:440px}
+  .hero__side .hero__lead{max-width:500px}
   .hero__ctas{flex-wrap:nowrap}
 }
 @media (max-width:639px){
-  .hero__lead{font-size:16px}
+  .hero__lead{font-size:21px}
   .hero__ctas .btn{height:50px;padding:0 22px}
 }
 
@@ -317,7 +317,7 @@ ul,ol{list-style:none}
 /* ==========================================================
    05 — FOOTER
    ========================================================== */
-.footer{background:linear-gradient(180deg,var(--burgundy) 0%,var(--terracotta) 100%);color:#FBEDEE;padding:clamp(64px,8vw,112px) 0 32px}
+.footer{background:linear-gradient(180deg,var(--burgundy) 0%,var(--burgundy-deep) 100%);color:#FBEDEE;padding:clamp(64px,8vw,112px) 0 32px}
 .footer__top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:clamp(48px,6vw,88px)}
 .footer__brand .logo{display:inline-flex;margin-bottom:26px}
 .footer__brand .logo svg{height:clamp(60px,7vw,104px)}
