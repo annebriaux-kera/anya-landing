@@ -1,0 +1,5 @@
+.claude/
+.DS_Store
+# Graisses de police non utilisées
+fonts/KeraWhyteInktrap-Bold.woff2
+fonts/KeraWhyteInktrap-Black.woff2

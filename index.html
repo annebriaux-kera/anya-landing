@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anya — Opticien</title>
+<meta name="description" content="Anya — Voir juste. Voir loin. Boutique d'optique : montures, solaires, lentilles, examen de vue et réparations. Prenez rendez-vous en ligne.">
+<!-- Maquette : retirer cette ligne au lancement pour que Google indexe le site -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/KeraWhyteInktrap-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================
+   TYPO — Kera Whyte (titres, régular, majuscules)
+   ========================================================== */
+@font-face{font-family:"Kera Whyte";src:url("fonts/KeraWhyteInktrap-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Kera Whyte";src:url("fonts/KeraWhyteInktrap-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+
+/* ==========================================================
+   TOKENS
+   ========================================================== */
+:root{
+  /* Brand Anya */
+  --plum:#510A37;
+  --burgundy:#771731;
+  --red:#D73740;
+  --grad:linear-gradient(160deg,#510A37 0%,#771731 55%,#D73740 100%);
+
+  --paper:#FAF5F3;
+  --paper-2:#F3E7E5;
+  --white:#FFFFFF;
+  --ink:#771731;          /* texte foncé */
+  --ink-2:#6E4A53;
+  --muted:#A2868B;
+  --line:#EEDFDE;
+  --line-strong:#E1CDCE;
+  --accent:#D73740;
+  --danger:#C0262D;
+
+  --f-title:"Kera Whyte","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Noto Sans","Helvetica Neue",Arial,sans-serif;
+
+  --gutter:40px;
+  --header-h:76px;
+  --radius:6px;
+}
+@media (max-width:1023px){:root{--gutter:32px}}
+@media (max-width:639px){:root{--gutter:20px;--header-h:64px}}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-h);-webkit-text-size-adjust:100%}
+body{font-family:var(--f-body);font-weight:400;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+ul,ol{list-style:none}
+.container{width:min(1360px,100% - 2*var(--gutter));margin-inline:auto}
+[hidden]{display:none!important}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Titles: Kera Whyte, regular, uppercase */
+.t-display,.t-h2,.t-h3,.t-h4,.logo{font-family:var(--f-title);font-weight:400;text-transform:uppercase}
+.t-display{font-size:clamp(46px,8.4vw,132px);line-height:.92;letter-spacing:-.02em}
+.t-h2{font-size:clamp(34px,5vw,72px);line-height:.98;letter-spacing:-.015em}
+.t-h3{font-size:clamp(20px,2vw,26px);line-height:1.1;letter-spacing:.01em}
+.t-h4{font-size:13px;line-height:1.2;letter-spacing:.12em}
+
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 28px;border-radius:999px;font-family:var(--f-title);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.btn--dark{background:var(--ink);color:var(--white)}
+.btn--dark:hover{background:var(--plum)}
+.btn--light{background:var(--white);color:var(--ink)}
+.btn--light:hover{background:var(--paper)}
+.btn--line-light{border:1px solid rgba(255,255,255,.6);color:var(--white)}
+.btn--line-light:hover{background:rgba(255,255,255,.12)}
+.btn--block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn .arrow{transition:transform .25s}
+.btn:hover .arrow{transform:translateX(4px)}
+
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Reveal on scroll (only when JS runs) */
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .reveal{opacity:1;transform:none;transition:none}}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.header{position:fixed;inset:0 0 auto;z-index:60;color:var(--white);transition:background .35s,color .35s,box-shadow .35s}
+.header.is-solid{background:rgba(250,245,243,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.header__inner{height:var(--header-h);display:flex;align-items:center;gap:32px}
+.logo{display:inline-flex;align-items:center;margin-right:auto;color:inherit;text-decoration:none}
+.logo svg{display:block;height:42px;width:auto}
+@media (max-width:639px){.logo svg{height:36px}}
+.nav{display:flex;gap:34px}
+.nav a{font-family:var(--f-title);font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;position:relative;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav a:hover::after{transform:scaleX(1)}
+
+.lang{display:flex;align-items:center;gap:2px;font-family:var(--f-title);font-size:12px;letter-spacing:.12em}
+.lang__btn{position:relative;padding:6px 8px;opacity:.55;transition:opacity .2s}
+.lang__btn:hover{opacity:.85}
+.lang__btn[aria-pressed="true"]{opacity:1}
+.lang__btn[aria-pressed="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:2px;height:1px;background:currentColor}
+.lang__wip{position:absolute;top:-4px;right:-6px;font-family:var(--f-body);font-size:8px;letter-spacing:.04em;text-transform:lowercase;padding:1px 4px;border-radius:99px;background:var(--accent);color:var(--white);line-height:1.3}
+.lang__sep{opacity:.35}
+
+.header__cta{height:42px;padding:0 20px;font-size:12px}
+.header .header__cta{background:var(--white);color:var(--ink)}
+.header.is-solid .header__cta{background:var(--ink);color:var(--white)}
+
+.burger{display:none;width:42px;height:42px;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .3s,opacity .3s}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:20px}.burger span:nth-child(3){top:25px}
+.menu-open .burger span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.menu-open .burger span:nth-child(2){opacity:0}
+.menu-open .burger span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+.mobile-menu{position:fixed;inset:var(--header-h) 0 0;z-index:55;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;padding:32px var(--gutter) 40px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+.menu-open .mobile-menu{opacity:1;transform:none;visibility:visible}
+.mobile-menu nav{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.mobile-menu nav a{font-family:var(--f-title);text-transform:uppercase;font-size:34px;line-height:1;text-decoration:none;padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+.mobile-menu nav a small{font-size:12px;color:var(--muted);letter-spacing:.12em}
+.mobile-menu .lang{font-size:14px;color:var(--ink)}
+
+@media (max-width:1023px){
+  .nav,.header .lang--desktop,.header__cta{display:none}
+  .burger{display:block}
+}
+@media (min-width:1024px){.mobile-menu{display:none}}
+
+/* ==========================================================
+   01 — HERO
+   ========================================================== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;color:var(--white);overflow:hidden;background:var(--plum)}
+.hero__media{position:absolute;inset:0;overflow:hidden}
+.hero__media img{position:absolute;display:block}
+/* fond : même image floutée pour prolonger les bords */
+.hero__bg{inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(48px) saturate(1.05);opacity:.9}
+/* image principale réduite (moins de zoom sur le visage), bords fondus */
+.hero__img{left:50%;top:50%;width:var(--hero-w,80%);height:auto;aspect-ratio:2000/1221;transform:translate(-50%,-50%);object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);
+  mask-composite:intersect}
+@media (max-aspect-ratio:4/3){.hero__img{--hero-w:120%;left:44%;top:40%}}
+@media (max-width:639px){.hero__img{--hero-w:170%;left:40%;top:calc(var(--header-h) + 18%)}}
+/* --- Placeholder image (à remplacer) --- */
+.hero__content{position:relative;display:flex;justify-content:flex-start;padding-bottom:clamp(48px,8vh,96px)}
+.hero__text{text-shadow:0 2px 28px rgba(0,0,0,.28);max-width:760px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.hero__title{font-size:clamp(36px,6.3vw,102px)}
+.hero__title span{display:block}
+.hero__lead{max-width:420px;font-size:18px;font-weight:400;color:rgba(255,255,255,.88)}
+.hero__ctas{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:12px}
+@media (max-width:639px){
+  .hero__lead{font-size:16px}
+  .hero__ctas .btn{height:50px;padding:0 22px}
+}
+
+/* ==========================================================
+   02 — PRESTATIONS (index éditorial)
+   ========================================================== */
+.section{padding:clamp(80px,11vw,160px) 0}
+.services__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:start}
+.services__intro{position:sticky;top:calc(var(--header-h) + 32px);display:flex;flex-direction:column;gap:28px}
+.figure{display:flex;flex-direction:column;gap:10px}
+.figure--compact{display:none}
+.figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;border-radius:2px}
+
+.index{border-top:1px solid var(--ink)}
+.index__row{border-bottom:1px solid var(--line)}
+.index__btn{width:100%;display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:start;text-align:left;padding:28px 0;transition:padding .35s ease}
+.index__num{font-family:var(--f-title);font-size:12px;letter-spacing:.12em;color:var(--muted);padding-top:8px}
+.index__body{display:flex;flex-direction:column;gap:8px}
+.index__body p{color:var(--ink-2);font-weight:400;font-size:16px;max-width:520px}
+.index__go{font-family:var(--f-title);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:8px;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:color .25s}
+.index__go svg{transition:transform .3s}
+.index__btn:hover{padding-left:12px}
+.index__btn:hover .index__go{color:var(--accent)}
+.index__btn:hover .index__go svg{transform:translateX(4px)}
+.index__btn:hover .t-h3{color:var(--accent)}
+.t-h3{transition:color .25s}
+
+@media (max-width:1023px){
+  .services__grid{grid-template-columns:1fr}
+  .services__intro{position:static}
+  .figure{display:none}
+  .figure.figure--compact{display:flex}
+  .figure--compact img{aspect-ratio:1364/930;object-position:center}
+}
+@media (max-width:639px){
+  .index__btn{grid-template-columns:40px 1fr;padding:22px 0}
+  .index__go{grid-column:2;padding-top:0}
+  .index__btn:hover{padding-left:0}
+}
+
+/* ==========================================================
+   03 — RENDEZ-VOUS (50/50)
+   ========================================================== */
+.booking{background:var(--white);border-top:1px solid var(--line)}
+.booking__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.booking__panel,.booking__inner,.bk,.contact{min-width:0}
+.select select{text-overflow:ellipsis}
+.booking__panel{padding:clamp(72px,8vw,128px) clamp(var(--gutter),5vw,88px)}
+.booking__inner{max-width:640px;margin-left:auto;display:flex;flex-direction:column;gap:40px}
+
+.shop{display:grid;gap:22px}
+.shop__name{font-size:clamp(38px,4.4vw,68px);line-height:.95}
+.hours{display:grid;gap:6px;font-weight:400;color:var(--ink-2)}
+.hours div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted var(--line-strong);padding-bottom:6px}
+.hours dt{color:var(--ink)}
+.hours dd{white-space:nowrap}
+.info-title{margin-bottom:10px;color:var(--muted)}
+
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.field .label{font-size:14px;color:var(--muted)}
+.input,.select select{width:100%;height:54px;border:1px solid var(--line-strong);border-radius:var(--radius);padding:0 16px;font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:var(--white);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.input::placeholder{color:#C4ADB1}
+.input:focus,.select select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(119,23,49,.1)}
+.select{position:relative}
+.select select{padding-right:48px;cursor:pointer}
+.select::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.field.is-invalid .input{border-color:var(--danger)}
+
+.bk{display:flex;flex-direction:column;gap:0}
+.bk__row{display:flex;justify-content:space-between;align-items:center;margin:36px 0 18px}
+.bk__row--first{margin-top:44px}
+.bk__label{font-size:17px;color:var(--ink-2);font-weight:400}
+.arrows{display:flex;gap:4px}
+.arrows button{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.arrows button:hover:not(:disabled){background:var(--paper)}
+.arrows button:disabled{opacity:.3;cursor:default}
+
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1.1vw,14px)}
+.date{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:112px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--white);font-size:14px;color:var(--ink-2);transition:border-color .2s,background .2s,color .2s}
+.date:hover{border-color:var(--ink)}
+.date__num{font-size:clamp(22px,2.1vw,30px);font-weight:400;line-height:1.15;color:var(--ink)}
+.date.is-selected{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.date.is-selected .date__num{color:var(--white)}
+
+.slots-wrap{container-type:inline-size}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@container (min-width:380px){.slots{grid-template-columns:repeat(5,1fr)}}
+@container (min-width:480px){.slots{grid-template-columns:repeat(6,1fr)}}
+.slots__more{margin-top:16px;font-family:var(--f-title);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid currentColor;padding-bottom:3px}
+.slots__more:hover{color:var(--accent)}
+.slot{height:52px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--white);font-size:15px;white-space:nowrap;color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.slot:hover:not(:disabled){border-color:var(--ink)}
+.slot.is-selected{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.slot:disabled{color:#D3BFC2;background:var(--paper);border-color:transparent;text-decoration:line-through;cursor:not-allowed}
+.slots__empty{padding:22px;border:1px dashed var(--line-strong);border-radius:var(--radius);color:var(--muted);text-align:center;font-weight:400}
+
+.step{margin-top:44px;padding-top:36px;border-top:1px solid var(--line);display:grid;gap:24px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.step.is-visible{opacity:1;transform:none}
+.recap{display:grid;gap:6px;padding:20px 22px;background:var(--paper);border-radius:var(--radius)}
+.recap__label{color:var(--muted)}
+.recap__when{font-family:var(--f-title);text-transform:uppercase;font-size:clamp(20px,2vw,26px);line-height:1.1}
+.recap__svc{color:var(--ink-2);font-weight:400;font-size:15px}
+.contact{display:grid;gap:18px}
+.form__error{color:var(--danger);font-size:15px}
+.form__error:empty{display:none}
+
+.confirm{border:1px solid var(--ink);border-radius:var(--radius);padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;gap:22px;animation:fadeUp .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.confirm__title{font-size:clamp(30px,3.4vw,46px);line-height:1}
+.btn--line{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.btn--line:hover{background:var(--ink);color:var(--white)}
+.confirm__actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;border-top:1px solid var(--line);padding-top:24px}
+@media (max-width:639px){.confirm__actions .btn{width:100%}}
+.link-btn{font-family:var(--f-title);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+.confirm__badge{width:52px;height:52px;border-radius:50%;background:var(--grad);color:var(--white);display:grid;place-items:center}
+.confirm__when{font-family:var(--f-title);text-transform:uppercase;font-size:clamp(20px,2vw,26px);line-height:1.1;margin-bottom:6px}
+.confirm__svc{color:var(--muted)}
+.confirm__list{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:22px;font-weight:400;color:var(--ink-2)}
+.confirm__list li{display:flex;gap:12px}
+.confirm__proto{font-size:13px;color:var(--ink-2);background:var(--paper);border-radius:var(--radius);padding:10px 14px}
+.confirm__shop{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--line);padding-top:22px}
+.confirm__shop address{font-style:normal;font-weight:400;color:var(--ink-2)}
+.confirm__shop a{text-decoration:none;border-bottom:1px solid var(--line-strong)}
+@media (max-width:639px){.confirm__shop{grid-template-columns:1fr}}
+.confirm__list svg{flex:0 0 auto;margin-top:3px}
+
+.booking__map{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));align-self:start;background:var(--paper-2)}
+.booking__map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05) sepia(.12)}
+.map__card{position:absolute;left:24px;bottom:24px;right:24px;max-width:380px;background:var(--white);padding:20px 22px;border-radius:var(--radius);box-shadow:0 12px 40px rgba(81,10,55,.16);display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.map__info{display:grid;gap:12px;flex:1}
+.hours--sm{font-size:13px;gap:4px}
+.hours--sm div{padding-bottom:4px}
+.map__card p{font-size:14px;color:var(--ink-2);font-weight:400;line-height:1.4}
+.map__card a{font-family:var(--f-title);font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;border-bottom:1px solid currentColor;padding-bottom:2px}
+
+@media (max-width:1023px){
+  .booking__grid{grid-template-columns:minmax(0,1fr)}
+  .booking__inner{margin:0 auto;max-width:720px}
+  .booking__map{position:relative;top:auto;height:min(70vh,520px)}
+}
+@media (max-width:639px){
+  .dates{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:70px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:none;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
+  .dates::-webkit-scrollbar{display:none}
+  .date{scroll-snap-align:start;min-height:100px}
+  .slot{height:48px}
+  .bk__row{margin:28px 0 14px}
+  .bk__row--first{margin-top:36px}
+  .map__card{left:var(--gutter);right:var(--gutter);bottom:var(--gutter)}
+}
+
+/* ==========================================================
+   04 — MANIFESTE
+   ========================================================== */
+.manifesto{background:var(--paper-2);text-align:center}
+.manifesto__text{max-width:1180px;margin:0 auto;font-family:var(--f-title);text-transform:uppercase;font-weight:400;font-size:clamp(24px,3.7vw,54px);line-height:1.1;letter-spacing:-.01em}
+.manifesto__text span{display:block}
+.manifesto__text span + span{margin-top:.5em}
+.manifesto__text em{font-style:normal;color:var(--accent)}
+.manifesto__sign{margin-top:clamp(44px,5vw,72px);display:flex;justify-content:center;color:var(--ink)}
+.manifesto__sign svg{height:clamp(22px,2.4vw,32px);width:auto}
+
+/* ==========================================================
+   05 — FOOTER
+   ========================================================== */
+.footer{background:var(--grad);color:#FBEDEE;padding:clamp(64px,8vw,112px) 0 32px}
+.footer__top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;padding-bottom:clamp(48px,6vw,88px)}
+.footer__brand .logo{display:inline-flex;margin-bottom:26px}
+.footer__brand .logo svg{height:clamp(60px,7vw,104px)}
+.footer__brand p{max-width:320px;color:#F0CBD0;font-weight:400}
+.footer h4{color:#F0CBD0;margin-bottom:16px}
+.footer li,.footer address{font-style:normal;font-weight:400;line-height:1.9;color:#FBEDEE}
+.footer a{text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.footer a:hover{border-color:currentColor}
+.footer__bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;border-top:1px solid rgba(255,255,255,.22);font-size:13px;color:#F0CBD0}
+.footer__legal{display:flex;gap:24px}
+.footer .lang{color:#FBEDEE}
+@media (max-width:1023px){.footer__top{grid-template-columns:1fr 1fr}.footer__brand{grid-column:1/-1}}
+@media (max-width:639px){.footer__top{grid-template-columns:1fr}.footer__bottom{flex-direction:column;align-items:flex-start}}
+
+/* Toast (traductions en cours) */
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--white);padding:12px 20px;border-radius:99px;font-size:14px;transition:opacity .3s,transform .3s;max-width:calc(100% - 2*var(--gutter));text-align:center}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<!-- Logos Anya (vectoriels) : images/logo-anya.svg & images/logo-anya-icon.svg -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="logo-wordmark">
+<path d="M347.053 103.056L351.969 103.46C363.04 104.369 372.611 111.54 376.594 121.909H377.806C377.083 119.672 376.311 116.988 376.311 114.753C376.329 112.035 376.43 110.469 376.996 109.195C377.8 107.387 379.246 105.941 381.054 105.138C382.605 104.448 384.59 104.448 388.561 104.448C392.531 104.448 394.517 104.448 396.067 105.138C397.875 105.942 399.321 107.387 400.125 109.195C400.815 110.746 400.814 112.732 400.814 116.702V200.93C400.814 204.9 400.814 206.886 400.125 208.437C399.321 210.244 397.875 211.69 396.067 212.494C394.517 213.184 392.53 213.184 388.56 213.184C384.59 213.184 382.604 213.184 381.054 212.494C379.246 211.69 377.8 210.245 376.996 208.437C376.43 207.163 376.329 205.597 376.311 202.879C376.311 200.644 377.019 198.029 377.806 195.695H376.594C372.611 206.065 363.04 213.237 351.969 214.146L347.218 214.535C347.117 214.537 347.016 214.538 346.914 214.539C346.74 214.541 346.564 214.542 346.389 214.542V214.559C315.897 214.558 291.078 189.545 291.078 158.814C291.078 128.083 315.879 103.052 346.389 103.052C346.611 103.052 346.832 103.053 347.053 103.056ZM346.406 126.53C328.716 126.53 314.375 140.983 314.375 158.812C314.375 176.642 328.716 191.095 346.406 191.095C364.097 191.095 378.438 176.642 378.438 158.812C378.438 140.983 364.097 126.53 346.406 126.53Z" fill="currentColor"/>
+<path d="M687.24 103.056L692.156 103.46C703.227 104.369 712.799 111.54 716.781 121.909H717.993C717.271 119.672 716.498 116.988 716.498 114.753C716.516 112.035 716.617 110.469 717.184 109.195C717.987 107.387 719.433 105.942 721.241 105.138C722.792 104.448 724.778 104.448 728.748 104.448C732.719 104.448 734.704 104.448 736.255 105.138C738.063 105.942 739.509 107.387 740.312 109.195C741.002 110.746 741.002 112.732 741.002 116.702V200.93C741.002 204.9 741.002 206.886 740.312 208.437C739.509 210.244 738.063 211.69 736.255 212.494C734.704 213.184 732.719 213.184 728.748 213.184H728.747C724.777 213.184 722.792 213.184 721.241 212.494C719.433 211.69 717.987 210.245 717.184 208.437C716.618 207.163 716.516 205.597 716.498 202.879C716.498 200.644 717.207 198.029 717.993 195.695H716.781C712.799 206.065 703.227 213.237 692.156 214.146L687.405 214.535C687.304 214.537 687.203 214.538 687.102 214.539C686.927 214.541 686.752 214.542 686.576 214.542V214.559C656.084 214.558 631.266 189.545 631.266 158.814C631.266 128.083 656.067 103.052 686.576 103.052C686.798 103.052 687.02 103.053 687.24 103.056ZM686.594 126.53C668.903 126.53 654.562 140.983 654.562 158.812C654.563 176.642 668.903 191.095 686.594 191.095C704.284 191.095 718.625 176.642 718.625 158.812C718.625 140.983 704.284 126.53 686.594 126.53Z" fill="currentColor"/>
+<path d="M479.469 101.412C480.214 101.467 480.96 101.665 482.451 102.06L509.271 112.875C513.29 113.98 516.22 117.658 516.22 122V205.515C516.22 209.995 512.587 213.627 508.106 213.627H498.642C494.161 213.627 490.528 209.995 490.528 205.515V131.466C485.796 128.691 481.033 126.4 478.2 126.4C471.017 126.401 442.331 138.257 442.251 138.29V200.844C442.251 205.249 442.251 207.452 441.413 209.144C440.63 210.725 439.349 212.006 437.768 212.789C436.076 213.627 433.873 213.627 429.467 213.627C425.061 213.627 422.858 213.627 421.167 212.789C419.586 212.006 418.305 210.725 417.521 209.144C416.684 207.452 416.684 205.249 416.684 200.843V117.323C416.684 112.917 416.684 110.714 417.521 109.022C418.305 107.441 419.586 106.16 421.167 105.377C422.858 104.539 425.061 104.539 429.467 104.539C433.873 104.539 436.076 104.539 437.768 105.377C439.349 106.16 440.63 107.441 441.413 109.022C441.806 109.816 442.015 110.723 442.126 111.917L442.146 111.905V113.081C442.146 115.335 441.216 119.256 440.639 121.468H442.146L443.911 114.657C444.577 112.085 446.176 109.859 448.386 108.405L476.287 101.815C477.31 101.469 478.392 101.332 479.469 101.412Z" fill="currentColor"/>
+<path d="M546.375 104.547C550.099 104.547 553.119 107.567 553.119 111.291V138.24C553.119 140.701 554.496 142.955 556.686 144.077L571.872 151.86C575.082 153.505 578.911 153.386 582.013 151.546L596.301 143.067C598.292 141.886 599.513 139.743 599.513 137.428V111.291C599.513 107.566 602.532 104.547 606.257 104.547H615.676C619.4 104.547 622.421 107.566 622.421 111.291V140.713C622.421 141.371 622.322 142.025 622.127 142.653L619.126 152.34C618.332 154.904 616.585 157.066 614.245 158.382L588.711 172.736V205.808C588.711 210.154 585.187 213.678 580.841 213.678H571.79C567.444 213.678 563.92 210.154 563.92 205.808V176.147C563.938 176.05 563.952 175.975 563.963 175.926C564.129 175.178 566.851 174.568 568.7 174.014L573.139 172.734L572.615 171.725C570.558 172.011 567.399 173.518 563.849 172.166L538.415 158.394C535.978 157.074 534.161 154.843 533.362 152.188L530.488 142.629C530.304 142.016 530.211 141.38 530.211 140.74V111.291C530.211 107.566 533.23 104.547 536.955 104.547H546.375Z" fill="currentColor"/>
+<path d="M306.041 12.1164L317.11 16.1134C340.073 24.4057 358.155 42.4876 366.447 65.451L370.444 76.5195C371.83 80.3558 369.925 84.5996 366.138 86.1144L357.574 89.5401C353.616 91.1232 349.132 89.126 347.662 85.1251L347.263 84.0397C338.953 61.4286 321.132 43.6078 298.521 35.2977L297.436 34.8988C293.435 33.4283 291.437 28.9447 293.021 24.987L296.446 16.4228C297.961 12.6358 302.205 10.7311 306.041 12.1164Z" fill="currentColor"/>
+<path d="M265.49 12.1176C269.326 10.7323 273.57 12.6371 275.085 16.424L278.51 24.9881C280.093 28.9458 278.096 33.4294 274.095 34.8999L273.01 35.2989C252.411 42.8693 235.789 58.3326 226.71 78.1201C225.363 81.0568 222.499 83.0671 219.268 83.0671H209.822C204.421 83.0671 200.658 77.7071 202.492 72.6277L205.084 65.4521C213.376 42.4887 231.458 24.407 254.421 16.1146L265.49 12.1176Z" fill="currentColor"/>
+<path d="M219.134 111.404C222.377 111.404 225.248 113.428 226.589 116.38C235.64 136.297 252.32 151.868 273.013 159.473L274.098 159.872C278.099 161.342 280.096 165.826 278.513 169.784L275.088 178.348C273.573 182.135 269.329 184.039 265.493 182.654L254.424 178.657C231.461 170.365 213.379 152.283 205.087 129.32L202.387 121.844C200.553 116.764 204.316 111.404 209.716 111.404H219.134Z" fill="currentColor"/>
+<path d="M76.5214 13.0715L65.4528 17.0684C42.4894 25.3608 24.4076 43.4426 16.1152 66.406L12.1182 77.4746C10.7329 81.3108 12.6377 85.5547 16.4246 87.0695L24.9889 90.4952C28.9466 92.0783 33.4302 90.0811 34.9006 86.0802L35.2996 84.9947C43.6096 62.3837 61.4304 44.5628 84.0415 36.2528L85.127 35.8539C89.1279 34.3834 91.1251 29.8998 89.542 25.9421L86.1163 17.3779C84.6015 13.5909 80.3576 11.6861 76.5214 13.0715Z" fill="currentColor"/>
+<path d="M76.5214 183.61L65.4528 179.613C42.4894 171.32 24.4076 153.239 16.1152 130.275L12.1182 119.207C10.7329 115.37 12.6377 111.126 16.4246 109.612L24.9889 106.186C28.9466 104.603 33.4302 106.6 34.9006 110.601L35.2996 111.686C43.6096 134.297 61.4304 152.118 84.0415 160.428L85.127 160.827C89.1279 162.298 91.1251 166.781 89.542 170.739L86.1163 179.303C84.6015 183.09 80.3576 184.995 76.5214 183.61Z" fill="currentColor"/>
+<path d="M179.431 129.329C171.139 152.293 153.057 170.375 130.093 178.667L119.025 182.664C115.189 184.049 110.945 182.144 109.43 178.357L106.004 169.793C104.421 165.835 106.418 161.352 110.419 159.881L111.505 159.482C132.2 151.876 148.882 136.303 157.932 116.382C159.273 113.429 162.145 111.405 165.387 111.405H174.804C180.205 111.405 183.968 116.765 182.134 121.845L179.431 129.329Z" fill="currentColor"/>
+<path d="M107.477 17.3767C108.992 13.5897 113.235 11.6849 117.072 13.0702L128.14 17.0672C151.104 25.3596 169.185 43.4413 177.478 66.4047L179.725 72.6283C181.56 77.7078 177.796 83.0678 172.396 83.0678H162.852C159.657 83.0678 156.816 81.1002 155.45 78.2113C146.288 58.8367 129.85 43.7117 109.552 36.2515L108.466 35.8525C104.465 34.3821 102.468 29.8985 104.051 25.9408L107.477 17.3767Z" fill="currentColor"/>
+</g>
+<g id="logo-icon">
+<path d="M597.963 451.386L616.509 458.083C654.984 471.977 685.28 502.273 699.174 540.749L705.871 559.294C708.192 565.722 705.001 572.833 698.656 575.371L684.306 581.11C677.675 583.763 670.163 580.417 667.699 573.713L667.031 571.894C653.107 534.009 623.248 504.15 585.363 490.227L583.545 489.558C576.841 487.095 573.495 479.582 576.147 472.951L581.887 458.602C584.425 452.257 591.536 449.065 597.963 451.386Z" fill="currentColor" stroke-width="1.58466" stroke="currentColor"/>
+<path d="M530.013 451.386L511.468 458.083C472.992 471.977 442.696 502.273 428.802 540.749L422.105 559.294C419.784 565.722 422.976 572.833 429.321 575.371L443.67 581.11C450.301 583.763 457.814 580.417 460.277 573.713L460.946 571.894C474.869 534.009 504.728 504.15 542.613 490.227L544.432 489.558C551.136 487.095 554.482 479.582 551.829 472.951L546.09 458.602C543.552 452.257 536.441 449.065 530.013 451.386Z" fill="currentColor" stroke-width="1.58466" stroke="currentColor"/>
+<path d="M530.017 737.123L511.472 730.426C472.996 716.532 442.7 686.235 428.806 647.76L422.109 629.215C419.788 622.787 422.98 615.676 429.325 613.138L443.674 607.398C450.305 604.746 457.818 608.092 460.281 614.796L460.95 616.615C474.873 654.5 504.732 684.359 542.617 698.282L544.436 698.95C551.14 701.414 554.486 708.927 551.833 715.558L546.094 729.907C543.556 736.252 536.445 739.444 530.017 737.123Z" fill="currentColor" stroke-width="1.58466" stroke="currentColor"/>
+<path d="M637.991 711.457L690 666.216C692.685 663.881 692.712 659.721 690.059 657.35L638.051 610.888C635.785 608.864 632.355 608.887 630.117 610.942L579.505 657.405C576.931 659.768 576.958 663.836 579.563 666.164L630.174 711.404C632.395 713.389 635.744 713.411 637.991 711.457Z" stroke-width="33.4877" stroke="currentColor"/>
+</g>
+</defs></svg>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="Anya"><svg viewBox="0 0 741 215" aria-hidden="true"><use href="#logo-wordmark"/></svg></a>
+    <nav class="nav" aria-label="Principale">
+      <a href="#prestations" data-i18n="nav.services">Prestations</a>
+      <a href="#rendez-vous" data-i18n="nav.booking">Rendez-vous</a>
+      <a href="#manifeste" data-i18n="nav.manifesto">Manifeste</a>
+    </nav>
+    <div class="lang lang--desktop" data-lang-switch></div>
+    <a href="#rendez-vous" class="btn header__cta" data-i18n="nav.cta">Prendre RDV</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <nav aria-label="Mobile">
+    <a href="#prestations"><span data-i18n="nav.services">Prestations</span><small>01</small></a>
+    <a href="#rendez-vous"><span data-i18n="nav.booking">Rendez-vous</span><small>02</small></a>
+    <a href="#manifeste"><span data-i18n="nav.manifesto">Manifeste</span><small>03</small></a>
+  </nav>
+  <div class="lang" data-lang-switch></div>
+</div>
+
+<main>
+
+<!-- ============ 01 — HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__media">
+    <!-- 🔁 IMAGE HERO : images/hero.webp -->
+    <img class="hero__bg" src="images/hero.webp" alt="" aria-hidden="true">
+    <img class="hero__img" src="images/hero.webp" alt="Femme portant une monture Anya bordeaux" fetchpriority="high">
+  </div>
+
+
+  <div class="container hero__content">
+    <div class="hero__text">
+      <h1 class="t-display hero__title">
+        <span data-i18n="hero.title">Voir juste.</span>
+        <span data-i18n="hero.title2">Voir loin.</span>
+      </h1>
+      <p class="hero__lead" data-i18n="hero.lead">Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.</p>
+      <div class="hero__ctas">
+        <a href="#rendez-vous" class="btn btn--light"><span data-i18n="hero.cta1">Prendre rendez-vous</span><span class="arrow">→</span></a>
+        <a href="#prestations" class="btn btn--line-light" data-i18n="hero.cta2">Nos prestations</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — PRESTATIONS ============ -->
+<section class="section services" id="prestations">
+  <div class="container services__grid">
+    <div class="services__intro reveal">
+      <h2 class="t-h2" data-i18n="svc.title">Tout pour vos yeux</h2>
+      <figure class="figure">
+        <!-- 🔁 IMAGE PRESTATIONS : images/boutique.webp -->
+        <img src="images/boutique.webp" alt="Intérieur de la boutique Anya : comptoir, mur de carreaux bordeaux et présentoirs ronds" loading="lazy">
+      </figure>
+    </div>
+
+    <ol class="index reveal" id="services-list">
+      <!-- Généré en JS depuis SERVICES_LIST (voir script) -->
+    </ol>
+
+    <!-- Tablette & mobile uniquement : image sous la liste des prestations -->
+    <figure class="figure figure--compact">
+      <!-- 🔁 IMAGE PRESTATIONS (tablette/mobile) : images/boutique-comptoir.webp -->
+      <img src="images/boutique-comptoir.webp" alt="La boutique Anya : comptoir d'accueil devant le mur de carreaux bordeaux, présentoirs et coin lecture" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 03 — RENDEZ-VOUS ============ -->
+<section class="booking" id="rendez-vous">
+  <div class="booking__grid">
+    <div class="booking__panel">
+      <div class="booking__inner">
+
+        <div class="shop reveal">
+          <h2 class="t-h2 shop__name" data-i18n="bk.heading">Prendre RDV en boutique</h2>
+        </div>
+
+        <form class="bk" id="booking-form" novalidate>
+          <div class="field">
+            <label for="service" data-i18n="bk.service">Que souhaitez-vous réserver ?</label>
+            <div class="select"><select id="service" name="service"></select></div>
+          </div>
+
+
+          <div class="bk__row bk__row--first">
+            <h4 class="bk__label" data-i18n="bk.date">Sélectionnez une date</h4>
+            <div class="arrows">
+              <button type="button" id="prev" data-i18n-aria="bk.prev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" id="next" data-i18n-aria="bk.next"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="dates" id="dates" role="radiogroup"></div>
+
+          <div class="bk__row"><h4 class="bk__label" data-i18n="bk.time">Sélectionnez une heure</h4></div>
+          <div class="slots-wrap"><div class="slots" id="slots" role="radiogroup"></div></div>
+          <button type="button" class="slots__more" id="slots-more" hidden></button>
+          <p class="slots__empty" id="slots-empty" hidden data-i18n="bk.noslots">Plus de créneau disponible ce jour. Choisissez une autre date.</p>
+
+          <div class="step" id="step-contact" hidden>
+            <div class="recap">
+              <span class="t-h4 recap__label" data-i18n="bk.recap">Votre rendez-vous</span>
+              <p class="recap__when" id="recap-when"></p>
+              <p class="recap__svc" id="recap-svc"></p>
+            </div>
+            <div class="contact">
+              <div class="field"><label for="name" data-i18n="bk.name">Nom &amp; prénom</label><input class="input" id="name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="email" data-i18n="bk.email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="nom@exemple.com" required></div>
+              <div class="field"><label for="phone" data-i18n="bk.phone">Téléphone mobile</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+221 77 000 00 00" required></div>
+            </div>
+            <p class="form__error" id="form-error" role="alert"></p>
+            <button class="btn btn--dark btn--block" type="submit" id="submit"><span data-i18n="bk.submit">Confirmer le rendez-vous</span><span class="arrow">→</span></button>
+          </div>
+        </form>
+
+        <div class="confirm" id="confirm" hidden tabindex="-1"></div>
+      </div>
+    </div>
+
+    <div class="booking__map">
+      <iframe id="map" title="Google Maps — Anya" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="map__card">
+        <div class="map__info">
+          <p><strong data-shop="name">Anya</strong><br><span data-shop="address"></span></p>
+          <dl class="hours hours--sm" data-hours></dl>
+        </div>
+        <a id="directions" target="_blank" rel="noopener" data-i18n="bk.directions">Itinéraire</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 — MANIFESTE ============ -->
+<section class="section manifesto" id="manifeste">
+  <div class="container">
+    <blockquote class="manifesto__text reveal" data-i18n-html="mf.text"></blockquote>
+    <p class="manifesto__sign reveal" aria-label="Anya"><svg viewBox="0 0 741 215" aria-hidden="true"><use href="#logo-wordmark"/></svg></p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 05 — FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#top" class="logo" aria-label="Anya"><svg viewBox="0 0 741 215" aria-hidden="true"><use href="#logo-wordmark"/></svg></a>
+        <p data-i18n="ft.tagline">Opticien indépendant. Voir juste. Voir loin.</p>
+      </div>
+      <div>
+        <h4 class="t-h4" data-i18n="ft.shop">Boutique</h4>
+        <address><span data-shop="address"></span><br><a data-shop="phone" data-shop-href="tel"></a><br><a data-shop="email" data-shop-href="mailto"></a></address>
+      </div>
+      <div>
+        <h4 class="t-h4" data-i18n="bk.hours">Horaires</h4>
+        <ul><li><span data-i18n="bk.h1">Lun – Sam</span> · 10:00 – 20:00</li><li><span data-i18n="bk.h2">Dimanche</span> · 11:00 – 19:30</li></ul>
+      </div>
+      <div>
+        <h4 class="t-h4" data-i18n="ft.follow">Suivre</h4>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">TikTok</a></li></ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> <span data-shop="name">Anya</span> — <span data-i18n="ft.rights">Tous droits réservés</span></span>
+      <div class="footer__legal"><a href="#" data-i18n="ft.legal">Mentions légales</a><a href="#" data-i18n="ft.privacy">Confidentialité</a></div>
+      <div class="lang" data-lang-switch></div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+document.documentElement.classList.add('js');
+(() => {
+/* ==========================================================
+   CONFIG — à modifier
+   ========================================================== */
+const SHOP = {
+  name: 'Anya',
+  address: '12 Avenue Cheikh Anta Diop, Dakar, Sénégal', // ← adresse réelle (carte + itinéraire suivent)
+  phone: '+221 33 000 00 00',
+  email: 'bonjour@anya-optique.sn',
+};
+const DAYS_AHEAD = 60;   // fenêtre de réservation
+const STEP = 30;         // pas entre deux créneaux (min)
+const VISIBLE = 7;       // jours affichés
+const LEAD_MIN = 30;     // délai minimum avant un créneau du jour
+const REMINDER_HOUR = 18;// rappel SMS la veille à 18h
+
+/* Prestations réservables (dropdown) */
+const SERVICES = [
+  { id: 'conseil',    dur: 30 },
+  { id: 'examen',     dur: 30 },
+  { id: 'lentilles',  dur: 45 },
+  { id: 'reparation', dur: 15 },
+  { id: 'retrait',    dur: 15 },
+];
+/* Liste éditoriale des prestations (section 02) → prestation réservée au clic */
+const SERVICES_LIST = [
+  { key: 'repair', book: 'reparation' },
+  { key: 'adjust', book: 'reparation' },
+  { key: 'eye',    book: 'examen' },
+  { key: 'lens',   book: 'lentilles' },
+  { key: 'frames', book: 'conseil' },
+];
+
+/* ==========================================================
+   TRADUCTIONS — fr (référence), en (wip), wo (wip → repli fr)
+   ========================================================== */
+const I18N = {
+  fr: {
+    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.manifesto':'Manifeste','nav.cta':'Prendre RDV',
+    'hero.title':'Voir juste.','hero.title2':'Voir loin.',
+    'hero.lead':"Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.",
+    'hero.cta1':'Prendre rendez-vous','hero.cta2':'Nos prestations',
+    'svc.title':'Tout pour vos yeux',
+    'svc.book':'Réserver',
+    's.repair':'Réparation','s.repair.d':'Charnière, vis, branche ou plaquettes : nous redonnons vie à vos lunettes, souvent en quelques minutes.',
+    's.adjust':'Réajustement','s.adjust.d':'Vos lunettes glissent ou serrent ? Un ajustement précis pour un confort parfait, offert à nos clients.',
+    's.eye':'Examen de vue','s.eye.d':"Contrôle complet de l'acuité visuelle par nos opticiens, pour des verres parfaitement adaptés.",
+    's.lens':'Lentilles de contact','s.lens.d':'Adaptation, essai et suivi : journalières, mensuelles, toriques ou progressives.',
+    's.frames':'Montures femme, homme & enfant — vue et solaire','s.frames.d':'Une sélection de créateurs et de maisons indépendantes, du classique au plus audacieux : lunettes de vue, solaires et solaires à la vue, pour toute la famille.',
+    'bk.heading':'Prendre RDV en boutique','bk.recap':'Votre rendez-vous','bk.name':'Nom & prénom','bk.address':'Adresse','bk.hours':'Horaires','bk.h1':'Lun – Sam','bk.h2':'Dimanche',
+    'bk.service':'Que souhaitez-vous réserver ?',
+    'bk.date':'Sélectionnez une date','bk.time':'Sélectionnez une heure','bk.prev':'Semaine précédente','bk.next':'Semaine suivante',
+    'bk.noslots':'Plus de créneau disponible ce jour. Choisissez une autre date.','bk.more':'Voir plus d’horaires (+{n})','bk.less':'Voir moins d’horaires','bk.minutes':'minutes','bk.full':'complet',
+    'bk.email':'E-mail','bk.phone':'Téléphone mobile',
+    'bk.submit':'Confirmer le rendez-vous','bk.sending':'Envoi en cours…',
+    'bk.directions':'Itinéraire',
+    'opt.conseil':'Réserver un conseil pour ma nouvelle paire','opt.examen':'Réserver un examen de vue','opt.lentilles':'Réserver une adaptation de lentilles','opt.reparation':'Réserver une réparation / un réajustement','opt.retrait':'Réserver le retrait de ma commande',
+    'sum.conseil':'Être conseillé dans le choix de ma nouvelle paire','sum.examen':'Réaliser un examen de vue','sum.lentilles':'Adapter mes lentilles de contact','sum.reparation':'Faire réparer ou réajuster mes lunettes','sum.retrait':'Récupérer ma commande',
+    'err.slot':'Choisissez un créneau horaire.','err.required':'Merci de remplir les champs indiqués.','err.email':"L'adresse e-mail semble incorrecte.",'err.phone':'Le numéro de téléphone semble incorrect.',
+    'cf.title':'RDV confirmé','cf.at':'à','cf.mail':'Mail de confirmation envoyé à {email}.','cf.sms':'Confirmation par SMS de la réservation au {phone}, puis un rappel par SMS la veille du rendez-vous.','cf.again':'Prendre un autre rendez-vous','cf.edit':'Modifier ma réservation','cf.modified':'RDV modifié','bk.recapEdit':'Modification de votre rendez-vous','bk.update':'Enregistrer la modification',
+    'mf.text':"<span>Tout grand voyage commence par <em>une vision claire.</em></span><span>Chez Anya, on prend le temps de bien voir : votre vue, votre style, vos envies.</span><span>Parce qu'avoir une vision change la façon de vivre sa vie.</span><span><em>Voir clair. Voir plus loin. Voir plus grand.</em></span><span>Votre voyage commence ici.</span>",
+    'ft.tagline':'Opticien indépendant. Voir juste. Voir loin.','ft.shop':'Boutique','ft.follow':'Suivre','ft.rights':'Tous droits réservés','ft.legal':'Mentions légales','ft.privacy':'Confidentialité',
+    'toast.en':'English version — work in progress','toast.wo':'Wolof : traduction en cours — contenu affiché en français',
+    days_short:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
+    days_long:['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'],
+    months_short:['Jan','Fév','Mars','Avr','Mai','Juin','Juil','Août','Sep','Oct','Nov','Déc'],
+    months_long:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+  },
+  en: {
+    'nav.services':'Services','nav.booking':'Appointments','nav.manifesto':'Manifesto','nav.cta':'Book',
+    'hero.title':'See clearly.','hero.title2':'See far.',
+    'hero.lead':'An optical boutique that takes its time: eye tests, tailored advice and carefully chosen frames.',
+    'hero.cta1':'Book an appointment','hero.cta2':'Our services',
+    'svc.title':'Everything for your eyes',
+    'svc.book':'Book',
+    's.repair':'Repairs','s.repair.d':'Hinges, screws, temples or nose pads: we bring your glasses back to life, often in minutes.',
+    's.adjust':'Adjustments','s.adjust.d':'Glasses slipping or pinching? A precise fitting for perfect comfort, free for our clients.',
+    's.eye':'Eye test','s.eye.d':'A full visual acuity check by our opticians, for perfectly fitted lenses.',
+    's.lens':'Contact lenses','s.lens.d':'Fitting, trial and follow-up: daily, monthly, toric or multifocal.',
+    's.frames':"Women's, men's & kids' frames — optical and sun",'s.frames.d':'A curated selection of designers and independent houses, from classic to bold: optical frames, sunglasses and prescription sunglasses for the whole family.',
+    'bk.heading':'Book an in-store appointment','bk.recap':'Your appointment','bk.name':'Full name','bk.address':'Address','bk.hours':'Opening hours','bk.h1':'Mon – Sat','bk.h2':'Sunday',
+    'bk.service':'What would you like to book?',
+    'bk.date':'Select a date','bk.time':'Select a time','bk.prev':'Previous week','bk.next':'Next week',
+    'bk.noslots':'No more slots available on this day. Please choose another date.','bk.more':'More times (+{n})','bk.less':'Fewer times','bk.minutes':'minutes','bk.full':'full',
+    'bk.email':'Email','bk.phone':'Mobile phone',
+    'bk.submit':'Confirm appointment','bk.sending':'Sending…',
+    'bk.directions':'Directions',
+    'opt.conseil':'Book advice on my new pair','opt.examen':'Book an eye test','opt.lentilles':'Book a contact lens fitting','opt.reparation':'Book a repair / adjustment','opt.retrait':'Book my order pick-up',
+    'sum.conseil':'Get advice choosing my new pair','sum.examen':'Have an eye test','sum.lentilles':'Get fitted for contact lenses','sum.reparation':'Have my glasses repaired or adjusted','sum.retrait':'Pick up my order',
+    'err.slot':'Please choose a time slot.','err.required':'Please fill in the highlighted fields.','err.email':'The email address looks incorrect.','err.phone':'The phone number looks incorrect.',
+    'cf.title':'Appointment confirmed','cf.at':'at','cf.mail':'Confirmation email sent to {email}.','cf.sms':'SMS confirmation of your booking sent to {phone}, followed by an SMS reminder the day before your appointment.','cf.again':'Book another appointment','cf.edit':'Change my booking','cf.modified':'Appointment updated','bk.recapEdit':'Changing your appointment','bk.update':'Save changes',
+    'mf.text':"<span>Every great journey begins with <em>a clear vision.</em></span><span>At Anya, we take the time to see well: your eyesight, your style, your desires.</span><span>Because having a vision changes the way you live your life.</span><span><em>See clearly. See further. See bigger.</em></span><span>Your journey starts here.</span>",
+    'ft.tagline':'Independent optician. See clearly. See far.','ft.shop':'Boutique','ft.follow':'Follow','ft.rights':'All rights reserved','ft.legal':'Legal notice','ft.privacy':'Privacy',
+    days_short:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+    days_long:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    months_short:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    months_long:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  },
+  wo: {
+    // WIP — ajoutez ici les clés traduites en wolof. Toute clé absente s'affiche en français.
+    'nav.cta':'RDV',
+  },
+};
+const LANGS = [{ id:'fr', label:'FR' }, { id:'en', label:'EN', wip:true }, { id:'wo', label:'WO', wip:true }];
+
+/* ==========================================================
+   HELPERS
+   ========================================================== */
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+let lang = 'fr';
+try { const saved = localStorage.getItem('anya-lang'); if (saved && I18N[saved]) lang = saved; } catch (e) {}
+const t = k => (I18N[lang] && I18N[lang][k] !== undefined) ? I18N[lang][k] : (I18N.fr[k] !== undefined ? I18N.fr[k] : k);
+const fmt = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const today0 = () => { const d = new Date(); d.setHours(0,0,0,0); return d; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const sameDay = (a, b) => a.toDateString() === b.toDateString();
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const hoursFor = d => d.getDay() === 0 ? [11*60, 19*60+30] : [10*60, 20*60];
+const fmtTime = m => { const h = Math.floor(m/60), mm = String(m%60).padStart(2,'0'); return lang === 'en' ? `${h}:${mm}` : `${h}h${mm}`; };
+const longDate = d => lang === 'en'
+  ? `${t('days_long')[d.getDay()]} ${d.getDate()} ${t('months_long')[d.getMonth()]}`
+  : `${t('days_long')[d.getDay()]} ${d.getDate()} ${t('months_long')[d.getMonth()]}`;
+const service = () => SERVICES.find(s => s.id === state.service) || SERVICES[0];
+/* Démo : marque ~20 % des créneaux comme déjà pris (à remplacer par les vraies dispos) */
+const isTaken = (d, m) => { let h = 0; for (const c of ymd(d) + ':' + m) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 5 === 0; };
+
+/* ==========================================================
+   BACK-END (à brancher)
+   ========================================================== */
+// TODO : POST (nouveau) ou PATCH (payload.modified) vers votre API → enregistrement du RDV, SMS de confirmation immédiat
+// (ex. Twilio, Orange SMS API, Brevo) et planification du rappel J-1 à REMINDER_HOUR.
+async function submitBooking(payload) {
+  console.info('[Anya] Nouvelle réservation', payload);
+  await new Promise(r => setTimeout(r, 700));
+  return { ok: true };
+}
+
+/* ==========================================================
+   STATE
+   ========================================================== */
+const state = { offset: 0, date: today0(), time: null, service: SERVICES[0].id, booking: null, editing: null, expanded: false, slotsKey: '' };
+
+
+/* ==========================================================
+   SHOP INFO + MAP
+   ========================================================== */
+$$('[data-shop]').forEach(el => { el.textContent = SHOP[el.dataset.shop]; });
+$$('[data-shop-href]').forEach(el => {
+  const v = SHOP[el.dataset.shop];
+  el.href = el.dataset.shopHref === 'tel' ? 'tel:' + v.replace(/\s/g,'') : 'mailto:' + v;
+});
+const q = encodeURIComponent(SHOP.address);
+$('#map').src = `https://www.google.com/maps?q=${q}&z=16&output=embed`;
+$('#directions').href = `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+$('#year').textContent = new Date().getFullYear();
+const hoursHTML = () => `<div><dt>${esc(t('bk.h1'))}</dt><dd>10:00 – 20:00</dd></div><div><dt>${esc(t('bk.h2'))}</dt><dd>11:00 – 19:30</dd></div>`;
+function renderHours() { $$('[data-hours]').forEach(el => { el.innerHTML = hoursHTML(); }); }
+
+/* ==========================================================
+   SERVICES LIST (section 02)
+   ========================================================== */
+function renderServicesList() {
+  $('#services-list').innerHTML = SERVICES_LIST.map((s, i) => `
+    <li class="index__row">
+      <button type="button" class="index__btn" data-book="${s.book}">
+        <span class="index__num">${String(i+1).padStart(2,'0')}</span>
+        <span class="index__body"><span class="t-h3">${esc(t('s.'+s.key))}</span><p>${esc(t('s.'+s.key+'.d'))}</p></span>
+        <span class="index__go">${esc(t('svc.book'))}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </button>
+    </li>`).join('');
+}
+$('#services-list').addEventListener('click', e => {
+  const b = e.target.closest('[data-book]'); if (!b) return;
+  state.service = b.dataset.book; state.time = null;
+  $('#service').value = state.service;
+  if (state.booking) resetBooking(); else renderSlots();
+  $('#rendez-vous').scrollIntoView({ behavior: 'smooth' });
+});
+
+/* ==========================================================
+   BOOKING
+   ========================================================== */
+function renderServiceOptions() {
+  $('#service').innerHTML = SERVICES.map(s => `<option value="${s.id}">${esc(t('opt.'+s.id))} · ${s.dur} min</option>`).join('');
+  $('#service').value = state.service;
+}
+function renderDates() {
+  const base = today0();
+  const box = $('#dates'); box.innerHTML = '';
+  for (let i = 0; i < VISIBLE; i++) {
+    const d = addDays(base, state.offset + i);
+    const sel = sameDay(d, state.date);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'date' + (sel ? ' is-selected' : '');
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', sel);
+    b.setAttribute('aria-label', longDate(d));
+    b.innerHTML = `<span>${t('days_short')[d.getDay()]}</span><span class="date__num">${d.getDate()}</span><span>${t('months_short')[d.getMonth()]}</span>`;
+    b.addEventListener('click', () => { state.date = d; state.time = null; renderDates(); renderSlots(); setError(''); });
+    box.append(b);
+  }
+  $('#prev').disabled = state.offset <= 0;
+  $('#next').disabled = state.offset + VISIBLE >= DAYS_AHEAD;
+}
+function slotsFor(d) {
+  const [open, close] = hoursFor(d), dur = service().dur, now = Date.now(), out = [];
+  for (let m = open; m + dur <= close; m += STEP) {
+    const at = new Date(d); at.setHours(0, m, 0, 0);
+    if (at - now < LEAD_MIN * 60e3) continue;
+    out.push({ m, taken: isTaken(d, m) });
+  }
+  return out;
+}
+function renderSlots() {
+  const list = slotsFor(state.date);
+  const box = $('#slots'); box.innerHTML = '';
+  const free = list.filter(s => !s.taken).length;
+  $('#slots-empty').hidden = free > 0;
+  box.hidden = list.length === 0;
+  list.forEach(s => {
+    const b = document.createElement('button');
+    const sel = state.time === s.m;
+    b.type = 'button'; b.className = 'slot' + (sel ? ' is-selected' : '');
+    b.textContent = fmtTime(s.m);
+    b.disabled = s.taken;
+    b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', sel);
+    if (s.taken) b.setAttribute('aria-label', fmtTime(s.m) + ' — ' + t('bk.full'));
+    b.addEventListener('click', () => {
+      state.time = s.m; renderSlots(); setError('');
+      setTimeout(() => $('#step-contact').scrollIntoView({ behavior:'smooth', block:'nearest' }), 120);
+    });
+    box.append(b);
+  });
+  const key = ymd(state.date) + state.service;
+  if (state.slotsKey !== key) { state.slotsKey = key; state.expanded = false; }
+  applySlotLimit();
+  updateContactStep();
+}
+/* 2 lignes de créneaux : 6 par ligne (desktop), 5 puis 4 quand l'écran se réduit */
+function applySlotLimit() {
+  const box = $('#slots'), more = $('#slots-more');
+  const cols = getComputedStyle(box).gridTemplateColumns.split(' ').filter(Boolean).length || 4;
+  const items = [...box.children], limit = cols * 2;
+  items.forEach((b, i) => { b.hidden = !state.expanded && i >= limit && !b.classList.contains('is-selected'); });
+  more.hidden = items.length <= limit;
+  more.textContent = state.expanded ? t('bk.less') : fmt(t('bk.more'), { n: items.length - limit });
+}
+/* Étape coordonnées : apparaît (fondu) une fois service + date + heure choisis */
+function updateContactStep() {
+  const step = $('#step-contact');
+  if (state.time === null) { step.classList.remove('is-visible'); step.hidden = true; return; }
+  $('#recap-when').textContent = `${longDate(state.date)} ${t('cf.at')} ${fmtTime(state.time)}`;
+  $('#recap-svc').textContent = `${t('sum.' + state.service)} — ${service().dur} min`;
+  $('#step-contact .recap__label').textContent = t(state.editing ? 'bk.recapEdit' : 'bk.recap');
+  $('#submit').firstElementChild.textContent = t(state.editing ? 'bk.update' : 'bk.submit');
+  if (step.hidden) {
+    step.hidden = false;
+    void step.offsetWidth; // force le reflow pour déclencher le fondu
+    step.classList.add('is-visible');
+  }
+}
+$('#service').addEventListener('change', e => { state.service = e.target.value; state.time = null; renderSlots(); });
+$('#slots-more').addEventListener('click', () => { state.expanded = !state.expanded; applySlotLimit(); });
+if ('ResizeObserver' in window) new ResizeObserver(() => applySlotLimit()).observe($('#slots').parentElement);
+$('#prev').addEventListener('click', () => { state.offset = Math.max(0, state.offset - VISIBLE); renderDates(); });
+$('#next').addEventListener('click', () => { state.offset = Math.min(DAYS_AHEAD - VISIBLE, state.offset + VISIBLE); renderDates(); });
+
+
+/* Validation + envoi */
+function setError(msg) { $('#form-error').textContent = msg; }
+$('#booking-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  setError('');
+  $$('.field.is-invalid').forEach(f => f.classList.remove('is-invalid'));
+  const val = id => $('#' + id).value.trim();
+  const bad = [];
+  ['name','email','phone'].forEach(id => { if (!val(id)) bad.push(id); });
+  let msg = '';
+  if (bad.length) msg = t('err.required');
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email'))) { bad.push('email'); msg = t('err.email'); }
+  else if (val('phone').replace(/\D/g,'').length < 9) { bad.push('phone'); msg = t('err.phone'); }
+  bad.forEach(id => $('#' + id).closest('.field').classList.add('is-invalid'));
+  if (msg) {
+    setError(msg);
+    $('#' + bad[0]).focus();
+    return;
+  }
+  const btn = $('#submit'); btn.disabled = true; btn.firstElementChild.textContent = t('bk.sending');
+  const start = new Date(state.date); start.setHours(0, state.time, 0, 0);
+  const payload = {
+    id: state.editing || 'ANY-' + Date.now().toString(36).toUpperCase(), // id de réservation
+    modified: !!state.editing,  // true → modification d'un RDV existant (PATCH côté API)
+    service: state.service, duration: service().dur, start: start.toISOString(),
+    name: val('name'), email: val('email'), phone: val('phone'), lang,
+    reminderAt: (() => { const r = addDays(state.date, -1); r.setHours(REMINDER_HOUR, 0, 0, 0); return r.toISOString(); })(),
+  };
+  try {
+    await submitBooking(payload);
+    state.booking = { ...payload, date: new Date(state.date), time: state.time };
+    state.editing = null;
+    renderConfirm();
+    $('#booking-form').hidden = true;
+    $('#confirm').hidden = false;
+    $('#confirm').focus({ preventScroll:true });
+    $('#confirm').scrollIntoView({ behavior:'smooth', block:'center' });
+  } catch (err) {
+    setError(String(err));
+  } finally {
+    btn.disabled = false; btn.firstElementChild.textContent = t(state.editing ? 'bk.update' : 'bk.submit');
+  }
+});
+
+const ICON_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg>';
+function renderConfirm() {
+  const b = state.booking; if (!b) return;
+  const lines = [
+    fmt(t('cf.mail'), { email: esc(b.email) }),
+    fmt(t('cf.sms'), { phone: esc(b.phone) }),
+  ];
+  $('#confirm').innerHTML = `
+    <div class="confirm__badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg></div>
+    <h3 class="t-h3 confirm__title">${esc(t(b.modified ? 'cf.modified' : 'cf.title'))}</h3>
+    <div>
+      <p class="confirm__when">${esc(longDate(b.date))} ${esc(t('cf.at'))} ${fmtTime(b.time)}</p>
+      <p class="confirm__svc">${esc(t('sum.'+b.service))} — ${b.duration} min</p>
+    </div>
+    <!-- Maquette : retirer cette mention quand la réservation sera branchée -->
+    <p class="confirm__proto">Maquette : aucune réservation, aucun e-mail ni SMS n'est réellement envoyé.</p>
+    <ul class="confirm__list">${lines.map(l => `<li>${ICON_CHECK}<span>${l}</span></li>`).join('')}</ul>
+    <div class="confirm__shop">
+      <div><h4 class="t-h4 info-title">${esc(t('bk.address'))}</h4><address>${esc(SHOP.name)}<br>${esc(SHOP.address)}<br><a href="tel:${SHOP.phone.replace(/\s/g,'')}">${esc(SHOP.phone)}</a></address></div>
+      <div><h4 class="t-h4 info-title">${esc(t('bk.hours'))}</h4><dl class="hours">${hoursHTML()}</dl></div>
+    </div>
+    <div class="confirm__actions">
+      <button type="button" class="btn btn--line" id="edit">${esc(t('cf.edit'))}</button>
+      <button type="button" class="link-btn" id="again">${esc(t('cf.again'))}</button>
+    </div>`;
+  $('#edit').addEventListener('click', modifyBooking);
+  $('#again').addEventListener('click', resetBooking);
+}
+function resetBooking() {
+  state.booking = null; state.editing = null; state.time = null;
+  ['name','email','phone'].forEach(id => { $('#' + id).value = ''; });
+  $('#confirm').hidden = true; $('#booking-form').hidden = false;
+  renderDates(); renderSlots();
+}
+/* Modifier : on revient au formulaire avec la prestation, la date, l'heure et les coordonnées pré-remplies */
+function modifyBooking() {
+  const b = state.booking; if (!b) return;
+  state.editing = b.id;
+  state.service = b.service; $('#service').value = b.service;
+  state.date = new Date(b.date); state.time = b.time;
+  const idx = Math.round((state.date - today0()) / 864e5);
+  state.offset = Math.max(0, Math.min(idx - (idx % VISIBLE), DAYS_AHEAD - VISIBLE));
+  $('#name').value = b.name; $('#email').value = b.email; $('#phone').value = b.phone;
+  setError('');
+  $('#confirm').hidden = true; $('#booking-form').hidden = false;
+  $('#step-contact').hidden = true; // relance le fondu
+  renderDates(); renderSlots();
+  $('#booking-form').scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+/* ==========================================================
+   LANGUE
+   ========================================================== */
+function renderLangSwitches() {
+  $$('[data-lang-switch]').forEach(box => {
+    box.innerHTML = LANGS.map((l, i) =>
+      `${i ? '<span class="lang__sep">/</span>' : ''}<button type="button" class="lang__btn" data-lang="${l.id}" aria-pressed="${l.id === lang}">${l.label}${l.wip ? '<span class="lang__wip">wip</span>' : ''}</button>`
+    ).join('');
+  });
+}
+let toastTimer;
+function toast(msg) {
+  const el = $('#toast'); el.textContent = msg; el.classList.add('is-on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-on'), 3800);
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  $$('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+  renderHours(); renderLangSwitches(); renderServicesList(); renderServiceOptions(); renderDates(); renderSlots(); renderConfirm();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lang]'); if (!b) return;
+  const next = b.dataset.lang; if (next === lang) return;
+  lang = next;
+  try { localStorage.setItem('anya-lang', lang); } catch (err) {}
+  applyLang();
+  if (lang !== 'fr') toast(I18N.fr['toast.' + lang]);
+});
+
+/* ==========================================================
+   HEADER / MENU / REVEAL
+   ========================================================== */
+const header = $('#header'), hero = $('#top');
+function onScroll() {
+  const solid = window.scrollY > hero.offsetHeight - 90 || document.body.classList.contains('menu-open');
+  header.classList.toggle('is-solid', solid);
+}
+window.addEventListener('scroll', onScroll, { passive:true });
+$('#burger').addEventListener('click', () => {
+  const open = document.body.classList.toggle('menu-open');
+  $('#burger').setAttribute('aria-expanded', open);
+  onScroll();
+});
+$$('#mobile-menu a').forEach(a => a.addEventListener('click', () => {
+  document.body.classList.remove('menu-open'); $('#burger').setAttribute('aria-expanded', false); onScroll();
+}));
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+  }), { threshold: .12 });
+  $$('.reveal').forEach(el => io.observe(el));
+} else { $$('.reveal').forEach(el => el.classList.add('is-in')); }
+
+applyLang();
+onScroll();
+})();
+</script>
+</body>
+</html>
