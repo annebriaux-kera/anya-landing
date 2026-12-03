@@ -174,18 +174,12 @@ ul,ol{list-style:none}
 .svc-card__bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .svc-card__bottom p{color:var(--ink-2);font-size:15px;line-height:1.55}
 .svc-card__btn{height:40px;padding:0 18px;font-size:11px;gap:10px}
-.figure{display:flex;flex-direction:column;gap:10px}
-.figure--compact{display:none}
 
 @media (max-width:1199px){
   /* écrans moyens, tablette & mobile : les 5 cards restent sur une ligne, en défilement horizontal */
   .svc-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none}
   .svc-cards::-webkit-scrollbar{display:none}
   .svc-card{scroll-snap-align:start;min-height:340px}
-}
-@media (max-width:1023px){
-  .figure.figure--compact{display:flex}
-  .figure--compact img{width:100%;aspect-ratio:1364/930;object-fit:cover;object-position:center;border-radius:2px}
 }
 @media (max-width:639px){
   .svc-cards{grid-auto-columns:78%}
@@ -411,12 +405,6 @@ ul,ol{list-style:none}
     <ul class="svc-cards reveal" id="services-list">
       <!-- Généré en JS depuis SERVICES_LIST (voir script) -->
     </ul>
-
-    <!-- Tablette & mobile uniquement : image sous les prestations -->
-    <figure class="figure figure--compact">
-      <!-- 🔁 IMAGE PRESTATIONS (tablette/mobile) : images/boutique-comptoir.webp -->
-      <img src="images/boutique-comptoir.webp" alt="La boutique Anya : comptoir d'accueil devant le mur de carreaux bordeaux, présentoirs et coin lecture" loading="lazy">
-    </figure>
   </div>
 </section>
 
