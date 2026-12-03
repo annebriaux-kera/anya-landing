@@ -27,7 +27,7 @@
   --plum:#510A37;
   --burgundy:#771731;
   --red:#D73740;
-  --terracotta:#C05A33;   /* orange terracotta de la boutique */
+  --terracotta:#7A2E17;   /* terracotta foncé (fin du dégradé du footer) */
   --grad:linear-gradient(160deg,#510A37 0%,#771731 55%,#D73740 100%);
 
   --paper:#FAF5F3;
@@ -147,9 +147,11 @@ ul,ol{list-style:none}
   -webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,transparent 0,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0,#000 18%,#000 82%,transparent 100%);
   mask-composite:intersect}
-@media (max-aspect-ratio:4/3){.hero__img{--hero-w:120%;left:44%;top:40%}}
-@media (max-width:639px){.hero__img{--hero-w:170%;left:40%;top:calc(var(--header-h) + 18%)}}
-/* --- Placeholder image (à remplacer) --- */
+/* Tablette & mobile : photo simple plein cadre, sans flou ni fondu */
+@media (max-width:1023px){
+  .hero__media .hero__bg{display:none}
+  .hero__img{inset:0;left:0;top:0;width:100%;height:100%;aspect-ratio:auto;transform:none;object-position:60% 25%;-webkit-mask-image:none;mask-image:none}
+}
 .hero__content{position:relative;display:flex;justify-content:flex-start;padding-bottom:clamp(48px,8vh,96px)}
 .hero__text{text-shadow:0 2px 28px rgba(0,0,0,.28);max-width:760px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
 .hero__title{font-size:clamp(36px,6.3vw,102px)}
@@ -316,13 +318,6 @@ ul,ol{list-style:none}
 .footer .lang{color:#FBEDEE}
 @media (max-width:1023px){.footer__top{grid-template-columns:1fr 1fr}.footer__brand{grid-column:1/-1}}
 @media (max-width:639px){.footer__top{grid-template-columns:1fr}.footer__bottom{flex-direction:column;align-items:flex-start}}
-
-/* CTA fixe tablette & mobile */
-.sticky-cta{display:none;position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:58;white-space:nowrap;box-shadow:0 10px 30px rgba(81,10,55,.28);transform:translate(-50%,calc(100% + 24px));opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.7,.2,1),opacity .3s}
-.sticky-cta.is-on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-@media (max-width:1023px){.sticky-cta{display:inline-flex}}
-@media (max-width:374px){.sticky-cta{padding:0 20px;font-size:12px}}
-@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
 
 /* Toast (traductions en cours) */
 .toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:var(--white);padding:12px 20px;border-radius:99px;font-size:14px;transition:opacity .3s,transform .3s;max-width:calc(100% - 2*var(--gutter));text-align:center}
@@ -498,9 +493,6 @@ ul,ol{list-style:none}
   </div>
 </footer>
 
-<!-- CTA fixe (tablette & mobile) : apparaît au scroll, masqué sur la section rendez-vous -->
-<a href="#rendez-vous" class="btn btn--dark sticky-cta" id="sticky-cta" aria-hidden="true" tabindex="-1"><span data-i18n="cta.sticky">Prendre un RDV en boutique</span><span class="arrow">→</span></a>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -543,7 +535,7 @@ const SERVICES_LIST = [
    ========================================================== */
 const I18N = {
   fr: {
-    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.cta':'Prendre RDV','nav.lang':'Choisir la langue','cta.sticky':'Prendre un RDV en boutique',
+    'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.cta':'Prendre RDV','nav.lang':'Choisir la langue',
     'hero.title':'Voir clair.','hero.title2':'Voir loin.','hero.title3':'Voir Anya.',
     'hero.lead':"Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.",
     'hero.cta1':'Prendre rendez-vous','hero.cta2':'Nos prestations',
@@ -573,7 +565,7 @@ const I18N = {
     months_long:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
   },
   en: {
-    'nav.services':'Services','nav.booking':'Appointments','nav.cta':'Book','nav.lang':'Choose language','cta.sticky':'Book an in-store appointment',
+    'nav.services':'Services','nav.booking':'Appointments','nav.cta':'Book','nav.lang':'Choose language',
     'hero.title':'See clearly.','hero.title2':'See far.','hero.title3':'See Anya.',
     'hero.lead':'An optical boutique that takes its time: eye tests, tailored advice and carefully chosen frames.',
     'hero.cta1':'Book an appointment','hero.cta2':'Our services',
@@ -927,18 +919,8 @@ document.addEventListener('click', e => {
    HEADER / MENU / REVEAL
    ========================================================== */
 const header = $('#header'), hero = $('#top');
-const stickyCta = $('#sticky-cta'), booking = $('#rendez-vous');
 function onScroll() {
-  const menuOpen = document.body.classList.contains('menu-open');
-  const solid = window.scrollY > hero.offsetHeight - 90 || menuOpen;
-  header.classList.toggle('is-solid', solid);
-  /* CTA fixe : après le hero, masqué quand la section rendez-vous est à l'écran */
-  const b = booking.getBoundingClientRect();
-  const onBooking = b.top < window.innerHeight * 0.85 && b.bottom > window.innerHeight * 0.15;
-  const show = window.scrollY > hero.offsetHeight * 0.6 && !onBooking && !menuOpen;
-  stickyCta.classList.toggle('is-on', show);
-  stickyCta.setAttribute('aria-hidden', !show);
-  stickyCta.tabIndex = show ? 0 : -1;
+  header.classList.toggle('is-solid', window.scrollY > hero.offsetHeight - 90);
 }
 window.addEventListener('resize', onScroll, { passive:true });
 window.addEventListener('scroll', onScroll, { passive:true });
