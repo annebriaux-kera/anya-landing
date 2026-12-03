@@ -164,36 +164,32 @@ ul,ol{list-style:none}
    02 — PRESTATIONS (index éditorial)
    ========================================================== */
 .section{padding:clamp(80px,11vw,160px) 0}
-.services__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(40px,6vw,96px);align-items:start}
-.services__intro{position:sticky;top:calc(var(--header-h) + 32px);display:flex;flex-direction:column;gap:28px}
+/* Prestations : titre sur une ligne + 5 cards alignées */
+.services__wrap{display:flex;flex-direction:column;gap:clamp(36px,4.5vw,64px)}
+.services__title{white-space:nowrap;font-size:clamp(26px,5vw,72px)}
+.svc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(320px,26vw,400px);padding:clamp(20px,1.8vw,28px);border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
+.svc-card:hover{border-color:var(--ink)}
+.svc-card__title{font-size:clamp(17px,1.45vw,22px);line-height:1.12;text-wrap:balance}
+.svc-card__bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.svc-card__bottom p{color:var(--ink-2);font-size:15px;line-height:1.55}
+.svc-card__btn{height:40px;padding:0 18px;font-size:11px;gap:10px}
 .figure{display:flex;flex-direction:column;gap:10px}
 .figure--compact{display:none}
-.figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 45%;border-radius:2px}
 
-.index{border-top:1px solid var(--ink)}
-.index__row{border-bottom:1px solid var(--line)}
-.index__btn{width:100%;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;text-align:left;padding:28px 0;transition:padding .35s ease}
-.index__body{display:flex;flex-direction:column;gap:8px}
-.index__body p{color:var(--ink-2);font-weight:400;font-size:16px;max-width:520px}
-.index__go{font-family:var(--f-title);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:8px;display:flex;align-items:center;gap:8px;white-space:nowrap;transition:color .25s}
-.index__go svg{transition:transform .3s}
-.index__btn:hover{padding-left:12px}
-.index__btn:hover .index__go{color:var(--accent)}
-.index__btn:hover .index__go svg{transform:translateX(4px)}
-.index__btn:hover .t-h3{color:var(--accent)}
-.t-h3{transition:color .25s}
-
+@media (max-width:1199px){
+  /* écrans moyens, tablette & mobile : les 5 cards restent sur une ligne, en défilement horizontal */
+  .svc-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none}
+  .svc-cards::-webkit-scrollbar{display:none}
+  .svc-card{scroll-snap-align:start;min-height:340px}
+}
 @media (max-width:1023px){
-  .services__grid{grid-template-columns:1fr}
-  .services__intro{position:static}
-  .figure{display:none}
   .figure.figure--compact{display:flex}
-  .figure--compact img{aspect-ratio:1364/930;object-position:center}
+  .figure--compact img{width:100%;aspect-ratio:1364/930;object-fit:cover;object-position:center;border-radius:2px}
 }
 @media (max-width:639px){
-  .index__btn{grid-template-columns:1fr;gap:14px;padding:22px 0}
-  .index__go{padding-top:0}
-  .index__btn:hover{padding-left:0}
+  .svc-cards{grid-auto-columns:78%}
+  .svc-card{min-height:320px}
 }
 
 /* ==========================================================
@@ -409,20 +405,14 @@ ul,ol{list-style:none}
 
 <!-- ============ 02 — PRESTATIONS ============ -->
 <section class="section services" id="prestations">
-  <div class="container services__grid">
-    <div class="services__intro reveal">
-      <h2 class="t-h2" data-i18n="svc.title">Tout pour vos yeux</h2>
-      <figure class="figure">
-        <!-- 🔁 IMAGE PRESTATIONS : images/boutique.webp -->
-        <img src="images/boutique.webp" alt="Intérieur de la boutique Anya : comptoir, mur de carreaux bordeaux et présentoirs ronds" loading="lazy">
-      </figure>
-    </div>
+  <div class="container services__wrap">
+    <h2 class="t-h2 services__title reveal" data-i18n="svc.title">Tout pour vos yeux</h2>
 
-    <ol class="index reveal" id="services-list">
+    <ul class="svc-cards reveal" id="services-list">
       <!-- Généré en JS depuis SERVICES_LIST (voir script) -->
-    </ol>
+    </ul>
 
-    <!-- Tablette & mobile uniquement : image sous la liste des prestations -->
+    <!-- Tablette & mobile uniquement : image sous les prestations -->
     <figure class="figure figure--compact">
       <!-- 🔁 IMAGE PRESTATIONS (tablette/mobile) : images/boutique-comptoir.webp -->
       <img src="images/boutique-comptoir.webp" alt="La boutique Anya : comptoir d'accueil devant le mur de carreaux bordeaux, présentoirs et coin lecture" loading="lazy">
@@ -707,12 +697,13 @@ function renderHours() { $$('[data-hours]').forEach(el => { el.innerHTML = hours
    SERVICES LIST (section 02)
    ========================================================== */
 function renderServicesList() {
-  $('#services-list').innerHTML = SERVICES_LIST.map((s, i) => `
-    <li class="index__row">
-      <button type="button" class="index__btn" data-book="${s.book}">
-        <span class="index__body"><span class="t-h3">${esc(t('s.'+s.key))}</span><p>${esc(t('s.'+s.key+'.d'))}</p></span>
-        <span class="index__go">${esc(t('svc.book'))}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </button>
+  $('#services-list').innerHTML = SERVICES_LIST.map(s => `
+    <li class="svc-card">
+      <h3 class="t-h3 svc-card__title">${esc(t('s.'+s.key))}</h3>
+      <div class="svc-card__bottom">
+        <p>${esc(t('s.'+s.key+'.d'))}</p>
+        <button type="button" class="btn btn--line svc-card__btn" data-book="${s.book}">${esc(t('svc.book'))}<span class="arrow">→</span></button>
+      </div>
     </li>`).join('');
 }
 $('#services-list').addEventListener('click', e => {
