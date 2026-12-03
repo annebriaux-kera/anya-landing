@@ -302,6 +302,7 @@ ul,ol{list-style:none}
    04 — MANIFESTE
    ========================================================== */
 .manifesto{background:var(--burgundy);color:#F4B9C2;text-align:center}
+.manifesto__img{display:block;width:100%;max-width:1080px;aspect-ratio:1420/838;object-fit:cover;margin:0 auto clamp(48px,6vw,88px);border-radius:var(--radius)}
 .manifesto__text{max-width:1080px;margin:0 auto;font-family:var(--f-title);text-transform:uppercase;font-weight:400;font-size:clamp(15px,1.99vw,29px);line-height:1.18;letter-spacing:-.01em}
 .manifesto__text span{display:block}
 .manifesto__text span + span{margin-top:.5em}
@@ -477,6 +478,8 @@ ul,ol{list-style:none}
 <!-- ============ 04 — MANIFESTE ============ -->
 <section class="section manifesto" id="manifeste">
   <div class="container">
+    <!-- 🔁 IMAGE MANIFESTE : images/boutique-salon.webp -->
+    <img class="manifesto__img" src="images/boutique-salon.webp" alt="La boutique Anya : présentoirs de lunettes, comptoir, salon avec fauteuils orange" loading="lazy">
     <blockquote class="manifesto__text reveal" data-i18n-html="mf.text"></blockquote>
   </div>
 </section>
