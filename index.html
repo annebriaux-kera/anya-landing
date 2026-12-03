@@ -268,7 +268,7 @@ ul,ol{list-style:none}
 @media (max-width:639px){.confirm__actions .btn{width:100%}}
 .link-btn{font-family:var(--f-title);font-size:12px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
 .confirm__badge{width:56px;height:56px;border-radius:50%;background:var(--white);color:#111;display:grid;place-items:center}
-.confirm__badge svg{width:30px;height:auto}
+.confirm__badge svg{width:24px;height:24px}
 .confirm__when{font-family:var(--f-title);text-transform:uppercase;font-size:clamp(20px,2vw,26px);line-height:1.1;margin-bottom:6px}
 .confirm__head .confirm__svc{color:rgba(255,255,255,.85)}
 .confirm__head .confirm__when{color:var(--white)}
@@ -818,7 +818,7 @@ function renderConfirm() {
   ];
   $('#confirm').innerHTML = `
     <div class="confirm__head">
-      <div class="confirm__badge" aria-hidden="true"><svg viewBox="414 443 316 302"><use href="#logo-icon"/></svg></div>
+      <div class="confirm__badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
       <h3 class="t-h3 confirm__title">${esc(t(b.modified ? 'cf.modified' : 'cf.title'))}</h3>
       <div>
         <p class="confirm__when">${esc(longDate(b.date))} ${esc(t('cf.at'))} ${fmtTime(b.time)}</p>
