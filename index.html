@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anya — Opticien</title>
-<meta name="description" content="Anya — Voir clair. Voir loin. Voir Anya. Boutique d'optique : montures, solaires, lentilles, examen de vue et réparations. Prenez rendez-vous en ligne.">
+<meta name="description" content="Anya — Voir clair. Voir loin. Voir Anya. Boutique d'optique : montures, solaires, lentilles et réparations. Prenez rendez-vous en ligne.">
 <!-- Maquette : retirer cette ligne au lancement pour que Google indexe le site -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
@@ -183,7 +183,7 @@ ul,ol{list-style:none}
 .services__wrap{display:flex;flex-direction:column;gap:clamp(36px,4.5vw,64px)}
 .services__title{white-space:nowrap;font-size:clamp(38px,4.4vw,68px);line-height:.95}
 @media (max-width:639px){.services__title{white-space:normal}}
-.svc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.svc-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .svc-card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:0 0 clamp(16px,1.4vw,20px);overflow:hidden;border:1px solid var(--line-strong);border-radius:var(--radius);background:transparent;transition:border-color .25s}
 .svc-card:hover{border-color:var(--ink)}
 .svc-card__top{display:flex;flex-direction:column;gap:14px}
@@ -194,8 +194,8 @@ ul,ol{list-style:none}
 .svc-card__bottom p{color:var(--ink-2);font-size:14px;line-height:1.5}
 .svc-card__btn{height:36px;padding:0 16px;font-size:11px;gap:10px}
 
-@media (max-width:1199px){
-  /* écrans moyens, tablette & mobile : les 5 cards restent sur une ligne, en défilement horizontal */
+@media (max-width:1023px){
+  /* tablette & mobile : les cards restent sur une ligne, en défilement horizontal */
   .svc-cards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(260px,30%);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);padding-bottom:4px;scrollbar-width:none}
   .svc-cards::-webkit-scrollbar{display:none}
   .svc-card{scroll-snap-align:start}
@@ -393,7 +393,7 @@ ul,ol{list-style:none}
         <span data-i18n="hero.title3">Voir Anya.</span>
       </h1>
       <div class="hero__side">
-      <p class="hero__lead" data-i18n="hero.lead">Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.</p>
+      <p class="hero__lead" data-i18n="hero.lead">Une boutique d'optique où l'on prend le temps : conseil sur mesure et montures choisies avec soin.</p>
       <div class="hero__ctas">
         <a href="#rendez-vous" class="btn btn--light"><span data-i18n="hero.cta1">Prendre rendez-vous</span><span class="arrow">→</span></a>
         <a href="#prestations" class="btn btn--line-light" data-i18n="hero.cta2">Nos prestations</a>
@@ -526,7 +526,6 @@ const REMINDER_HOUR = 18;// rappel SMS la veille à 18h
 /* Prestations réservables (dropdown) */
 const SERVICES = [
   { id: 'conseil',    dur: 30 },
-  { id: 'examen',     dur: 30 },
   { id: 'lentilles',  dur: 45 },
   { id: 'reparation', dur: 15 },
   { id: 'retrait',    dur: 15 },
@@ -535,7 +534,6 @@ const SERVICES = [
 const SERVICES_LIST = [
   { key: 'repair', book: 'reparation', img: 'images/svc-reparation-2.webp' },
   { key: 'adjust', book: 'reparation', img: 'images/svc-reajustement.webp' },
-  { key: 'eye',    book: 'examen',     img: 'images/svc-examen-2.webp' },
   { key: 'lens',   book: 'lentilles',  img: 'images/svc-lentilles.webp' },
   { key: 'frames', book: 'conseil',    img: 'images/svc-montures.webp' },
 ];
@@ -547,13 +545,12 @@ const I18N = {
   fr: {
     'nav.services':'Prestations','nav.booking':'Rendez-vous','nav.cta':'Prendre RDV','nav.lang':'Choisir la langue',
     'hero.title':'Voir clair.','hero.title2':'Voir loin.','hero.title3':'Voir Anya.',
-    'hero.lead':"Une boutique d'optique où l'on prend le temps : examen de vue, conseil sur mesure et montures choisies avec soin.",
+    'hero.lead':"Une boutique d'optique où l'on prend le temps : conseil sur mesure et montures choisies avec soin.",
     'hero.cta1':'Prendre rendez-vous','hero.cta2':'Nos prestations',
     'svc.title':'Tout pour vos yeux',
     'svc.book':'Réserver',
     's.repair':'Réparation','s.repair.d':'Charnière, vis, branche ou plaquettes : nous redonnons vie à vos lunettes, souvent en quelques minutes.',
     's.adjust':'Réajustement','s.adjust.d':'Vos lunettes glissent ou serrent ? Un ajustement précis pour un confort parfait, offert à nos clients.',
-    's.eye':'Examen de vue','s.eye.d':"Contrôle complet de l'acuité visuelle par nos opticiens, pour des verres parfaitement adaptés.",
     's.lens':'Lentilles de contact','s.lens.d':'Adaptation, essai et suivi : journalières, mensuelles, toriques ou progressives.',
     's.frames':'Montures vue et solaire pour femme, homme & enfant','s.frames.d':'Une sélection de montures les plus intemporelles aux plus audacieuses pour toute la famille.',
     'bk.heading':'Prendre RDV en boutique','bk.recap':'Votre rendez-vous','bk.name':'Nom & prénom','bk.address':'Adresse','bk.hours':'Horaires','bk.h1':'Lun – Sam','bk.h2':'Dimanche',
@@ -563,8 +560,8 @@ const I18N = {
     'bk.email':'E-mail','bk.phone':'Téléphone mobile',
     'bk.submit':'Confirmer le rendez-vous','bk.sending':'Envoi en cours…',
     'bk.directions':'Itinéraire',
-    'opt.conseil':'Réserver un conseil pour ma nouvelle paire','opt.examen':'Réserver un examen de vue','opt.lentilles':'Réserver une adaptation de lentilles','opt.reparation':'Réserver une réparation / un réajustement','opt.retrait':'Réserver le retrait de ma commande',
-    'sum.conseil':'Être conseillé dans le choix de ma nouvelle paire','sum.examen':'Réaliser un examen de vue','sum.lentilles':'Adapter mes lentilles de contact','sum.reparation':'Faire réparer ou réajuster mes lunettes','sum.retrait':'Récupérer ma commande',
+    'opt.conseil':'Réserver un conseil pour ma nouvelle paire','opt.lentilles':'Réserver une adaptation de lentilles','opt.reparation':'Réserver une réparation / un réajustement','opt.retrait':'Réserver le retrait de ma commande',
+    'sum.conseil':'Être conseillé dans le choix de ma nouvelle paire','sum.lentilles':'Adapter mes lentilles de contact','sum.reparation':'Faire réparer ou réajuster mes lunettes','sum.retrait':'Récupérer ma commande',
     'err.slot':'Choisissez un créneau horaire.','err.required':'Merci de remplir les champs indiqués.','err.email':"L'adresse e-mail semble incorrecte.",'err.phone':'Le numéro de téléphone semble incorrect.',
     'cf.title':'RDV confirmé','cf.at':'à','cf.mail':'Mail de confirmation envoyé à {email}.','cf.sms':'Confirmation par SMS de la réservation au {phone}, puis un rappel par SMS la veille du rendez-vous.','cf.again':'Prendre un autre rendez-vous','cf.edit':'Modifier ma réservation','cf.modified':'RDV modifié','bk.recapEdit':'Modification de votre rendez-vous','bk.update':'Enregistrer la modification',
     'ft.tagline':'Voir clair. Voir loin. Voir Anya','ft.shop':'Boutique','ft.follow':'Suivre','ft.rights':'Tous droits réservés','ft.legal':'Mentions légales','ft.privacy':'Confidentialité',
@@ -577,13 +574,12 @@ const I18N = {
   en: {
     'nav.services':'Services','nav.booking':'Appointments','nav.cta':'Book','nav.lang':'Choose language',
     'hero.title':'See clearly.','hero.title2':'See far.','hero.title3':'See Anya.',
-    'hero.lead':'An optical boutique that takes its time: eye tests, tailored advice and carefully chosen frames.',
+    'hero.lead':'An optical boutique that takes its time: tailored advice and carefully chosen frames.',
     'hero.cta1':'Book an appointment','hero.cta2':'Our services',
     'svc.title':'Everything for your eyes',
     'svc.book':'Book',
     's.repair':'Repairs','s.repair.d':'Hinges, screws, temples or nose pads: we bring your glasses back to life, often in minutes.',
     's.adjust':'Adjustments','s.adjust.d':'Glasses slipping or pinching? A precise fitting for perfect comfort, free for our clients.',
-    's.eye':'Eye test','s.eye.d':'A full visual acuity check by our opticians, for perfectly fitted lenses.',
     's.lens':'Contact lenses','s.lens.d':'Fitting, trial and follow-up: daily, monthly, toric or multifocal.',
     's.frames':"Optical and sun frames for women, men & kids",'s.frames.d':'A selection of frames, from the most timeless to the boldest, for the whole family.',
     'bk.heading':'Book an in-store appointment','bk.recap':'Your appointment','bk.name':'Full name','bk.address':'Address','bk.hours':'Opening hours','bk.h1':'Mon – Sat','bk.h2':'Sunday',
@@ -593,8 +589,8 @@ const I18N = {
     'bk.email':'Email','bk.phone':'Mobile phone',
     'bk.submit':'Confirm appointment','bk.sending':'Sending…',
     'bk.directions':'Directions',
-    'opt.conseil':'Book advice on my new pair','opt.examen':'Book an eye test','opt.lentilles':'Book a contact lens fitting','opt.reparation':'Book a repair / adjustment','opt.retrait':'Book my order pick-up',
-    'sum.conseil':'Get advice choosing my new pair','sum.examen':'Have an eye test','sum.lentilles':'Get fitted for contact lenses','sum.reparation':'Have my glasses repaired or adjusted','sum.retrait':'Pick up my order',
+    'opt.conseil':'Book advice on my new pair','opt.lentilles':'Book a contact lens fitting','opt.reparation':'Book a repair / adjustment','opt.retrait':'Book my order pick-up',
+    'sum.conseil':'Get advice choosing my new pair','sum.lentilles':'Get fitted for contact lenses','sum.reparation':'Have my glasses repaired or adjusted','sum.retrait':'Pick up my order',
     'err.slot':'Please choose a time slot.','err.required':'Please fill in the highlighted fields.','err.email':'The email address looks incorrect.','err.phone':'The phone number looks incorrect.',
     'cf.title':'Appointment confirmed','cf.at':'at','cf.mail':'Confirmation email sent to {email}.','cf.sms':'SMS confirmation of your booking sent to {phone}, followed by an SMS reminder the day before your appointment.','cf.again':'Book another appointment','cf.edit':'Change my booking','cf.modified':'Appointment updated','bk.recapEdit':'Changing your appointment','bk.update':'Save changes',
     'ft.tagline':'See clearly. See far. See Anya','ft.shop':'Boutique','ft.follow':'Follow','ft.rights':'All rights reserved','ft.legal':'Legal notice','ft.privacy':'Privacy',
